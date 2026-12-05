@@ -1,0 +1,64 @@
+﻿group_id,sha256,n_files,n_splits,n_classes,splits,classes,cross_split,label_conflict,priority,duplicate_type
+G004,06588c7fb35567c9edd9734a63b77caa20f226417412cbb0e560af2cda6978fe,2,2,2,test | val,Banh duc | Banh gio,True,True,1,Khac split - Khac nhan
+G010,1dae05cbf543fd2a5da2ad17a196cd2b3f441ee1648d550240a136124de5105f,2,2,2,test | train,Cao lau | Mi quang,True,True,1,Khac split - Khac nhan
+G012,211bf068ccace62e5707215cdbed93c19e99128c31cff2360c934d151a418648,2,2,2,train | val,Banh canh | Bun rieu,True,True,1,Khac split - Khac nhan
+G015,356f237307f912deb41c6794b6bc8ffb58597517ab272b9d57cb74016cb46d04,3,2,3,train | val,Banh xeo | Bun bo Hue | Bun rieu,True,True,1,Khac split - Khac nhan
+G018,4874d5ef200b43973bd125c952fe9535d70d8cbd3ee37e12e36cc3c540dea493,2,2,2,test | train,Hu tieu | Mi quang,True,True,1,Khac split - Khac nhan
+G019,5059049d305e18c68853363037e29aeb64595de0f3dcb1001a8735ce2cefbbfe,2,2,2,train | val,Banh can | Banh khot,True,True,1,Khac split - Khac nhan
+G021,52047816b47b76cf82e6ea83967ec8ef576a14c2055fd056a27ca813e35a1760,3,2,3,test | train,Banh beo | Banh bot loc | Banh duc,True,True,1,Khac split - Khac nhan
+G022,5273428fb1b5cedca7c6ef60a67eafc11c2bf9bfa43123295e23ed91e5aef03a,2,2,2,test | train,Bun bo Hue | Bun rieu,True,True,1,Khac split - Khac nhan
+G027,62b9cae1e282c9884a0f11bd73da08b161bb612b25108efee2ed2ade11719b08,2,2,2,test | train,Banh bot loc | Banh khot,True,True,1,Khac split - Khac nhan
+G030,70ff60520fa7cf5d5ea13180072b74426c396477ce4ed27d1056cbfc60c6bbff,2,2,2,test | train,Banh chung | Banh tet,True,True,1,Khac split - Khac nhan
+G031,74d7d326b3a1b4186981b0bd185b1ec88fdaefb84554ad49c39b8c3458402b4b,2,2,2,test | val,Banh canh | Hu tieu,True,True,1,Khac split - Khac nhan
+G032,7cd25687b110d4a23b57c891e9d9198ae6a08430de70200636d7e520bb1491bb,2,2,2,test | train,Bun bo Hue | Bun rieu,True,True,1,Khac split - Khac nhan
+G034,8562236f8956d00c751e0f99231f1a9361c0af9a3b4af0ee3dcdab52516e654a,2,2,2,test | train,Banh mi | Goi cuon,True,True,1,Khac split - Khac nhan
+G037,94067c301a6b5d517affc014f79444b72ef19a266ac1d4cab3ed26b11927398c,3,2,3,test | train,Banh canh | Bun rieu | Hu tieu,True,True,1,Khac split - Khac nhan
+G041,a19f8e61f156599f7bc83f1355001b5eea468d15f03ab398283918600d861bca,2,2,2,test | train,Banh duc | Banh gio,True,True,1,Khac split - Khac nhan
+G042,a5c4e072bff205fb0deccb098bf15011bc563b51cfcc1af29c25dd64d7f1772b,2,2,2,test | train,Banh cuon | Banh duc,True,True,1,Khac split - Khac nhan
+G043,a87cf4e351ca36095fab2e2a2d2231dec5cdfb9e77ea20def967e56311f5ff7f,2,2,2,test | train,Bun bo Hue | Mi quang,True,True,1,Khac split - Khac nhan
+G045,b0e3696e84a7fc77da7e1bd1c3eff86e8ab4fa92cc670e3862a0cb6c6e8d691b,2,2,2,train | val,Chao long | Hu tieu,True,True,1,Khac split - Khac nhan
+G046,b28edd0d7bbf97f06e0f5f09462350f6c529ae7e9016a2f4ef81003e140a0b7c,2,2,2,test | train,Banh canh | Hu tieu,True,True,1,Khac split - Khac nhan
+G048,b90a5ab2d4864d9a2090124aa5991194ebcecb2a3b9ad8e0e140772f3987b125,2,2,2,test | train,Cao lau | Mi quang,True,True,1,Khac split - Khac nhan
+G052,ce40d69410821ed05491915a7fd8488da2ce170124631b3a6a0ef1b643f9f6ae,2,2,2,test | train,Banh cuon | Bun bo Hue,True,True,1,Khac split - Khac nhan
+G053,cfbd569703d8f31881ab85004694123e176b642d7fccb7a53bdafd25c0df9d64,2,2,2,train | val,Ca kho to | Canh chua,True,True,1,Khac split - Khac nhan
+G054,d1a3744be8624f55267570183de1d9fad808353274e428c344bb5a461ffd6f21,2,2,2,train | val,Banh duc | Banh gio,True,True,1,Khac split - Khac nhan
+G057,e87df071507bb7d736ec1b6e72be238b9101bb8dccd5cdd7e1a991fad320b64e,2,2,2,train | val,Banh can | Banh khot,True,True,1,Khac split - Khac nhan
+G059,ed25ff4d11694eb89caf147d2d2c51e660bb0ab2efb8adec6aab8f2466ab0182,2,2,2,test | train,Banh bot loc | Banh gio,True,True,1,Khac split - Khac nhan
+G061,fbc15b862c8c7108a80876113d7a4d5cc08f18221092cea2b929f06e2ccfe730,2,2,2,test | train,Banh cuon | Nem chua,True,True,1,Khac split - Khac nhan
+G002,04cbc103c3edd043d83f908a5b8fd6d047e7f8ad913c395097f60d7225b61a10,2,1,2,train,Banh beo | Banh bot loc,False,True,2,Cung split - Khac nhan
+G011,1ff9ed9516818f87686728437f81ac2d14a5060503cc48d4dbba841b99f79d25,2,1,2,train,Banh beo | Banh bot loc,False,True,2,Cung split - Khac nhan
+G013,305f804baf6d721183039ac3b661f68f91ee81cc37ff6ef595a42291e222a6ed,2,1,2,test,Banh chung | Banh tet,False,True,2,Cung split - Khac nhan
+G014,30969c7e4c6b514e3a8ea849ea6fd6a6441305d9ab1cfbea9d061d4b11d2e3cd,2,1,2,train,Bun bo Hue | Pho,False,True,2,Cung split - Khac nhan
+G016,3d87d375137f9c46d8a58999875b86bfd9a6bbe42ae019d240d2c623f87806ef,2,1,2,train,Banh cuon | Banh duc,False,True,2,Cung split - Khac nhan
+G024,5bfa4c43327c2dd1a91e735b66bd26be7cb8a81aa01a6ed68d523351717c4e9c,2,1,2,train,Banh can | Banh khot,False,True,2,Cung split - Khac nhan
+G025,5e7682f28e616d11d47c0994eff89b97138cc9c1a8e0eef9fe930321054bc30c,2,1,2,test,Bun bo Hue | Bun rieu,False,True,2,Cung split - Khac nhan
+G026,6200699d4d818634c59eb87cd841f6b9b26a6de2e2fb0713b2efc0e38ef3d00d,2,1,2,train,Bun bo Hue | Bun rieu,False,True,2,Cung split - Khac nhan
+G028,63171cde9b15ee667503ba6d18e05ab425221ba68c1f63e5757925e69f92d6ef,2,1,2,test,Banh chung | Banh tet,False,True,2,Cung split - Khac nhan
+G038,977f347021a44bf15bed2aa016cd8de07f66ad9a9d5e1b9ccdc2f599ce6c6a68,2,1,2,train,Banh beo | Banh gio,False,True,2,Cung split - Khac nhan
+G047,b3eec7e6ba2189b6c154cd3ab9f667ecb15b68d16f96d7411e34956f2b1a4bf6,2,1,2,train,Banh bot loc | Goi cuon,False,True,2,Cung split - Khac nhan
+G051,cc7331a95b2b79b53a540eb8d2febffc91cda8c6f8aeb2f09d89c7dd3423b561,2,1,2,train,Banh cuon | Banh gio,False,True,2,Cung split - Khac nhan
+G001,00cdceab3eab6e1a5063c80faedd003b93522bb3cc1f4d872675fc6d5c2f5671,2,2,1,train | val,Pho,True,False,3,Khac split - Cung nhan
+G003,056b9b24270bf492acff37e9fc11fb05fedb587e4063cfe988f0228e03f41c51,2,2,1,test | train,Banh can,True,False,3,Khac split - Cung nhan
+G006,1265a4fcaa66ddd4263d372b0103911beed693cc43c6aeac0969910e0858fd7f,2,2,1,train | val,Mi quang,True,False,3,Khac split - Cung nhan
+G007,155bbe9b9d27af915c8d695ad8d3dae54c82580887fb2581f0d648d48662e3c0,2,2,1,test | train,Banh pia,True,False,3,Khac split - Cung nhan
+G008,19ef91a98e6641afddc4b889bca18822416e0317a7d29a5ddabc2620617233eb,2,2,1,train | val,Banh can,True,False,3,Khac split - Cung nhan
+G020,50f9bc36f46785e64529d5f028d46ee0a6478fd67fe722889ebaefe6b9a8f1a7,2,2,1,test | train,Banh chung,True,False,3,Khac split - Cung nhan
+G023,5963baeb7c2ee0aeb1115acc3ad1d6f541721cda45c74e3c5323a367bf21bb89,2,2,1,train | val,Banh can,True,False,3,Khac split - Cung nhan
+G033,7f919b1f597bfd72576a1b3b86dcf604d4a7896f008f3cb2834e0cf6e820ed44,2,2,1,test | val,Banh pia,True,False,3,Khac split - Cung nhan
+G040,9be5300e40477c967ea7755231e2b1573a606132945d67e47a6ec5cf51e67137,2,2,1,test | train,Banh pia,True,False,3,Khac split - Cung nhan
+G049,c048ec52b37dabab4e8fa005c0ea94656847b13400bdd9795ab2d73d574b4151,2,2,1,test | val,Hu tieu,True,False,3,Khac split - Cung nhan
+G050,c447dd5f6c6f49369b29200087f9b60280a95d749fb95f896a294a8233f026e0,2,2,1,test | train,Banh khot,True,False,3,Khac split - Cung nhan
+G056,de4a9b1acc3ca77481e3920755549e8d4bf3fe3d634e4a217ffacf4acada235a,2,2,1,test | train,Mi quang,True,False,3,Khac split - Cung nhan
+G060,efe3e3dab7827e37a6bac9ad5f48cf2e5961205b34062eb60b17bb554df87072,2,2,1,test | train,Banh can,True,False,3,Khac split - Cung nhan
+G062,fdf1be77f0385bc029e5dbc5451c74a789a0a039dc05b7f3e1067563bd491801,2,2,1,test | train,Mi quang,True,False,3,Khac split - Cung nhan
+G005,0cf43c4c26277e0f53e8ce0ae4b5c6362f006358f8428e335a3f8e7551109fba,2,1,1,train,Mi quang,False,False,4,Cung split - Cung nhan
+G009,1c8568dc0ab4631dbfad14e20eb571914d5865227350107f442321cad5b8166d,2,1,1,train,Hu tieu,False,False,4,Cung split - Cung nhan
+G017,410d808ea6abb2208c5cd6b4f701036c90e62b5e5819b8ae8ae4e01bb0e4b88f,2,1,1,val,Mi quang,False,False,4,Cung split - Cung nhan
+G029,66d88f6531057612ac7f1bfd8e03479cfc2fc5a836a954579931e6b43560a006,2,1,1,train,Banh trang nuong,False,False,4,Cung split - Cung nhan
+G035,86a38c196e6a0635329e6a5997fa902dfd34cce3e12bffe5941b74a17992d2dc,2,1,1,train,Canh chua,False,False,4,Cung split - Cung nhan
+G036,8ac7bcbfeaa4c60b46638a89b52ad8cefb931ba86a561d879f72eac00b69d135,2,1,1,train,Banh canh,False,False,4,Cung split - Cung nhan
+G039,99c0ce2a8158b040cd0f93da18976a129362a2e8a718c83ad0bb424892c4c292,2,1,1,train,Mi quang,False,False,4,Cung split - Cung nhan
+G044,acb4c8dd1c730a3aac381a84f5e9c7ea954c2a36f0cd41a41193fe0117c2729b,2,1,1,train,Ca kho to,False,False,4,Cung split - Cung nhan
+G055,d6d7d2ac4c72bd78403a2e4b631301145ee2d43de02742528c56e0b1fcc58c8b,2,1,1,train,Com tam,False,False,4,Cung split - Cung nhan
+G058,e8c568a41e542fee759491550135e6ca43964924eb3dda79f062975c68aff8cb,2,1,1,train,Canh chua,False,False,4,Cung split - Cung nhan
+G063,ff014891db1b3e573d8bc3b4646a30235d85bd99977fed06cad153f5a89078fb,2,1,1,train,Banh canh,False,False,4,Cung split - Cung nhan

@@ -1,0 +1,130 @@
+sha256,path,split,class_name
+52047816b47b76cf82e6ea83967ec8ef576a14c2055fd056a27ca813e35a1760,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh beo/270.jpg,test,Banh beo
+52047816b47b76cf82e6ea83967ec8ef576a14c2055fd056a27ca813e35a1760,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh bot loc/635.jpg,train,Banh bot loc
+52047816b47b76cf82e6ea83967ec8ef576a14c2055fd056a27ca813e35a1760,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh duc/398.jpg,train,Banh duc
+62b9cae1e282c9884a0f11bd73da08b161bb612b25108efee2ed2ade11719b08,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh bot loc/372.jpg,test,Banh bot loc
+62b9cae1e282c9884a0f11bd73da08b161bb612b25108efee2ed2ade11719b08,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh khot/672.jpg,train,Banh khot
+056b9b24270bf492acff37e9fc11fb05fedb587e4063cfe988f0228e03f41c51,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh can/112.jpg,test,Banh can
+056b9b24270bf492acff37e9fc11fb05fedb587e4063cfe988f0228e03f41c51,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh can/114.jpg,train,Banh can
+efe3e3dab7827e37a6bac9ad5f48cf2e5961205b34062eb60b17bb554df87072,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh can/369.jpg,test,Banh can
+efe3e3dab7827e37a6bac9ad5f48cf2e5961205b34062eb60b17bb554df87072,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh can/368.jpg,train,Banh can
+94067c301a6b5d517affc014f79444b72ef19a266ac1d4cab3ed26b11927398c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh canh/338.jpg,test,Banh canh
+94067c301a6b5d517affc014f79444b72ef19a266ac1d4cab3ed26b11927398c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Bun rieu/396.jpg,test,Bun rieu
+94067c301a6b5d517affc014f79444b72ef19a266ac1d4cab3ed26b11927398c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Hu tieu/557.jpg,train,Hu tieu
+74d7d326b3a1b4186981b0bd185b1ec88fdaefb84554ad49c39b8c3458402b4b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh canh/608.jpg,test,Banh canh
+74d7d326b3a1b4186981b0bd185b1ec88fdaefb84554ad49c39b8c3458402b4b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Hu tieu/249.jpg,val,Hu tieu
+50f9bc36f46785e64529d5f028d46ee0a6478fd67fe722889ebaefe6b9a8f1a7,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh chung/113.jpg,test,Banh chung
+50f9bc36f46785e64529d5f028d46ee0a6478fd67fe722889ebaefe6b9a8f1a7,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh chung/441.jpg,train,Banh chung
+63171cde9b15ee667503ba6d18e05ab425221ba68c1f63e5757925e69f92d6ef,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh chung/257.jpg,test,Banh chung
+63171cde9b15ee667503ba6d18e05ab425221ba68c1f63e5757925e69f92d6ef,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh tet/421.jpg,test,Banh tet
+305f804baf6d721183039ac3b661f68f91ee81cc37ff6ef595a42291e222a6ed,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh chung/333.jpg,test,Banh chung
+305f804baf6d721183039ac3b661f68f91ee81cc37ff6ef595a42291e222a6ed,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh tet/445.jpg,test,Banh tet
+ce40d69410821ed05491915a7fd8488da2ce170124631b3a6a0ef1b643f9f6ae,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh cuon/162.jpg,test,Banh cuon
+ce40d69410821ed05491915a7fd8488da2ce170124631b3a6a0ef1b643f9f6ae,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun bo Hue/1262.jpg,train,Bun bo Hue
+fbc15b862c8c7108a80876113d7a4d5cc08f18221092cea2b929f06e2ccfe730,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh cuon/535.jpg,test,Banh cuon
+fbc15b862c8c7108a80876113d7a4d5cc08f18221092cea2b929f06e2ccfe730,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Nem chua/454.jpg,train,Nem chua
+a5c4e072bff205fb0deccb098bf15011bc563b51cfcc1af29c25dd64d7f1772b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh duc/236.jpg,test,Banh duc
+a5c4e072bff205fb0deccb098bf15011bc563b51cfcc1af29c25dd64d7f1772b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh cuon/357.jpg,train,Banh cuon
+a19f8e61f156599f7bc83f1355001b5eea468d15f03ab398283918600d861bca,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh duc/261.jpg,test,Banh duc
+a19f8e61f156599f7bc83f1355001b5eea468d15f03ab398283918600d861bca,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh gio/187.jpg,train,Banh gio
+06588c7fb35567c9edd9734a63b77caa20f226417412cbb0e560af2cda6978fe,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh duc/64.jpg,test,Banh duc
+06588c7fb35567c9edd9734a63b77caa20f226417412cbb0e560af2cda6978fe,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh gio/362.jpg,val,Banh gio
+ed25ff4d11694eb89caf147d2d2c51e660bb0ab2efb8adec6aab8f2466ab0182,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh gio/528.jpg,test,Banh gio
+ed25ff4d11694eb89caf147d2d2c51e660bb0ab2efb8adec6aab8f2466ab0182,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh bot loc/655.jpg,train,Banh bot loc
+c447dd5f6c6f49369b29200087f9b60280a95d749fb95f896a294a8233f026e0,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh khot/715.jpg,test,Banh khot
+c447dd5f6c6f49369b29200087f9b60280a95d749fb95f896a294a8233f026e0,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh khot/835.jpg,train,Banh khot
+7f919b1f597bfd72576a1b3b86dcf604d4a7896f008f3cb2834e0cf6e820ed44,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh pia/11.jpg,test,Banh pia
+7f919b1f597bfd72576a1b3b86dcf604d4a7896f008f3cb2834e0cf6e820ed44,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh pia/7.jpg,val,Banh pia
+155bbe9b9d27af915c8d695ad8d3dae54c82580887fb2581f0d648d48662e3c0,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh pia/43.jpg,test,Banh pia
+155bbe9b9d27af915c8d695ad8d3dae54c82580887fb2581f0d648d48662e3c0,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh pia/39.jpg,train,Banh pia
+9be5300e40477c967ea7755231e2b1573a606132945d67e47a6ec5cf51e67137,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh pia/58.jpg,test,Banh pia
+9be5300e40477c967ea7755231e2b1573a606132945d67e47a6ec5cf51e67137,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh pia/61.jpg,train,Banh pia
+70ff60520fa7cf5d5ea13180072b74426c396477ce4ed27d1056cbfc60c6bbff,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Banh tet/463.jpg,test,Banh tet
+70ff60520fa7cf5d5ea13180072b74426c396477ce4ed27d1056cbfc60c6bbff,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh chung/79.jpg,train,Banh chung
+5e7682f28e616d11d47c0994eff89b97138cc9c1a8e0eef9fe930321054bc30c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Bun bo Hue/471.jpg,test,Bun bo Hue
+5e7682f28e616d11d47c0994eff89b97138cc9c1a8e0eef9fe930321054bc30c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Bun rieu/275.jpg,test,Bun rieu
+7cd25687b110d4a23b57c891e9d9198ae6a08430de70200636d7e520bb1491bb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Bun rieu/725.jpg,test,Bun rieu
+7cd25687b110d4a23b57c891e9d9198ae6a08430de70200636d7e520bb1491bb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun bo Hue/812.jpg,train,Bun bo Hue
+5273428fb1b5cedca7c6ef60a67eafc11c2bf9bfa43123295e23ed91e5aef03a,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Bun rieu/786.jpg,test,Bun rieu
+5273428fb1b5cedca7c6ef60a67eafc11c2bf9bfa43123295e23ed91e5aef03a,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun bo Hue/64.jpg,train,Bun bo Hue
+8562236f8956d00c751e0f99231f1a9361c0af9a3b4af0ee3dcdab52516e654a,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Goi cuon/770.jpg,test,Goi cuon
+8562236f8956d00c751e0f99231f1a9361c0af9a3b4af0ee3dcdab52516e654a,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh mi/1174.jpg,train,Banh mi
+c048ec52b37dabab4e8fa005c0ea94656847b13400bdd9795ab2d73d574b4151,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Hu tieu/231.jpg,test,Hu tieu
+c048ec52b37dabab4e8fa005c0ea94656847b13400bdd9795ab2d73d574b4151,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Hu tieu/978.jpg,val,Hu tieu
+b28edd0d7bbf97f06e0f5f09462350f6c529ae7e9016a2f4ef81003e140a0b7c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Hu tieu/402.jpg,test,Hu tieu
+b28edd0d7bbf97f06e0f5f09462350f6c529ae7e9016a2f4ef81003e140a0b7c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh canh/624.jpg,train,Banh canh
+4874d5ef200b43973bd125c952fe9535d70d8cbd3ee37e12e36cc3c540dea493,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Mi quang/216.jpg,test,Mi quang
+4874d5ef200b43973bd125c952fe9535d70d8cbd3ee37e12e36cc3c540dea493,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Hu tieu/390.jpg,train,Hu tieu
+b90a5ab2d4864d9a2090124aa5991194ebcecb2a3b9ad8e0e140772f3987b125,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Mi quang/446.jpg,test,Mi quang
+b90a5ab2d4864d9a2090124aa5991194ebcecb2a3b9ad8e0e140772f3987b125,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Cao lau/36.jpg,train,Cao lau
+fdf1be77f0385bc029e5dbc5451c74a789a0a039dc05b7f3e1067563bd491801,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Mi quang/512.jpg,test,Mi quang
+fdf1be77f0385bc029e5dbc5451c74a789a0a039dc05b7f3e1067563bd491801,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Mi quang/853.jpg,train,Mi quang
+a87cf4e351ca36095fab2e2a2d2231dec5cdfb9e77ea20def967e56311f5ff7f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Mi quang/627.jpg,test,Mi quang
+a87cf4e351ca36095fab2e2a2d2231dec5cdfb9e77ea20def967e56311f5ff7f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun bo Hue/1173.jpg,train,Bun bo Hue
+1dae05cbf543fd2a5da2ad17a196cd2b3f441ee1648d550240a136124de5105f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Mi quang/633.jpg,test,Mi quang
+1dae05cbf543fd2a5da2ad17a196cd2b3f441ee1648d550240a136124de5105f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Cao lau/401.jpg,train,Cao lau
+de4a9b1acc3ca77481e3920755549e8d4bf3fe3d634e4a217ffacf4acada235a,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Test/Mi quang/840.jpg,test,Mi quang
+de4a9b1acc3ca77481e3920755549e8d4bf3fe3d634e4a217ffacf4acada235a,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Mi quang/113.jpg,train,Mi quang
+04cbc103c3edd043d83f908a5b8fd6d047e7f8ad913c395097f60d7225b61a10,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh beo/157.jpg,train,Banh beo
+04cbc103c3edd043d83f908a5b8fd6d047e7f8ad913c395097f60d7225b61a10,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh bot loc/381.jpg,train,Banh bot loc
+1ff9ed9516818f87686728437f81ac2d14a5060503cc48d4dbba841b99f79d25,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh beo/539.jpg,train,Banh beo
+1ff9ed9516818f87686728437f81ac2d14a5060503cc48d4dbba841b99f79d25,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh bot loc/565.jpg,train,Banh bot loc
+977f347021a44bf15bed2aa016cd8de07f66ad9a9d5e1b9ccdc2f599ce6c6a68,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh beo/77.jpg,train,Banh beo
+977f347021a44bf15bed2aa016cd8de07f66ad9a9d5e1b9ccdc2f599ce6c6a68,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh gio/72.jpg,train,Banh gio
+b3eec7e6ba2189b6c154cd3ab9f667ecb15b68d16f96d7411e34956f2b1a4bf6,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh bot loc/399.jpg,train,Banh bot loc
+b3eec7e6ba2189b6c154cd3ab9f667ecb15b68d16f96d7411e34956f2b1a4bf6,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Goi cuon/815.jpg,train,Goi cuon
+19ef91a98e6641afddc4b889bca18822416e0317a7d29a5ddabc2620617233eb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh can/176.jpg,train,Banh can
+19ef91a98e6641afddc4b889bca18822416e0317a7d29a5ddabc2620617233eb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh can/177.jpg,val,Banh can
+5bfa4c43327c2dd1a91e735b66bd26be7cb8a81aa01a6ed68d523351717c4e9c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh can/286.jpg,train,Banh can
+5bfa4c43327c2dd1a91e735b66bd26be7cb8a81aa01a6ed68d523351717c4e9c,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh khot/274.jpg,train,Banh khot
+5059049d305e18c68853363037e29aeb64595de0f3dcb1001a8735ce2cefbbfe,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh can/338.jpg,train,Banh can
+5059049d305e18c68853363037e29aeb64595de0f3dcb1001a8735ce2cefbbfe,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh khot/316.jpg,val,Banh khot
+5963baeb7c2ee0aeb1115acc3ad1d6f541721cda45c74e3c5323a367bf21bb89,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh can/744.jpg,train,Banh can
+5963baeb7c2ee0aeb1115acc3ad1d6f541721cda45c74e3c5323a367bf21bb89,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh can/7.jpg,val,Banh can
+ff014891db1b3e573d8bc3b4646a30235d85bd99977fed06cad153f5a89078fb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh canh/328.jpg,train,Banh canh
+ff014891db1b3e573d8bc3b4646a30235d85bd99977fed06cad153f5a89078fb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh canh/332.jpg,train,Banh canh
+8ac7bcbfeaa4c60b46638a89b52ad8cefb931ba86a561d879f72eac00b69d135,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh canh/579.jpg,train,Banh canh
+8ac7bcbfeaa4c60b46638a89b52ad8cefb931ba86a561d879f72eac00b69d135,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh canh/580.jpg,train,Banh canh
+211bf068ccace62e5707215cdbed93c19e99128c31cff2360c934d151a418648,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh canh/861.jpg,train,Banh canh
+211bf068ccace62e5707215cdbed93c19e99128c31cff2360c934d151a418648,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Bun rieu/764.jpg,val,Bun rieu
+cc7331a95b2b79b53a540eb8d2febffc91cda8c6f8aeb2f09d89c7dd3423b561,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh cuon/266.jpg,train,Banh cuon
+cc7331a95b2b79b53a540eb8d2febffc91cda8c6f8aeb2f09d89c7dd3423b561,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh gio/376.jpg,train,Banh gio
+3d87d375137f9c46d8a58999875b86bfd9a6bbe42ae019d240d2c623f87806ef,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh cuon/341.jpg,train,Banh cuon
+3d87d375137f9c46d8a58999875b86bfd9a6bbe42ae019d240d2c623f87806ef,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh duc/222.jpg,train,Banh duc
+d1a3744be8624f55267570183de1d9fad808353274e428c344bb5a461ffd6f21,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh gio/310.jpg,train,Banh gio
+d1a3744be8624f55267570183de1d9fad808353274e428c344bb5a461ffd6f21,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh duc/102.jpg,val,Banh duc
+e87df071507bb7d736ec1b6e72be238b9101bb8dccd5cdd7e1a991fad320b64e,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh khot/587.jpg,train,Banh khot
+e87df071507bb7d736ec1b6e72be238b9101bb8dccd5cdd7e1a991fad320b64e,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh can/554.jpg,val,Banh can
+66d88f6531057612ac7f1bfd8e03479cfc2fc5a836a954579931e6b43560a006,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh trang nuong/154.jpg,train,Banh trang nuong
+66d88f6531057612ac7f1bfd8e03479cfc2fc5a836a954579931e6b43560a006,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Banh trang nuong/156.jpg,train,Banh trang nuong
+30969c7e4c6b514e3a8ea849ea6fd6a6441305d9ab1cfbea9d061d4b11d2e3cd,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun bo Hue/1204.jpg,train,Bun bo Hue
+30969c7e4c6b514e3a8ea849ea6fd6a6441305d9ab1cfbea9d061d4b11d2e3cd,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Pho/722.jpg,train,Pho
+6200699d4d818634c59eb87cd841f6b9b26a6de2e2fb0713b2efc0e38ef3d00d,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun bo Hue/1292.jpg,train,Bun bo Hue
+6200699d4d818634c59eb87cd841f6b9b26a6de2e2fb0713b2efc0e38ef3d00d,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun rieu/179.jpg,train,Bun rieu
+356f237307f912deb41c6794b6bc8ffb58597517ab272b9d57cb74016cb46d04,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun bo Hue/663.jpg,train,Bun bo Hue
+356f237307f912deb41c6794b6bc8ffb58597517ab272b9d57cb74016cb46d04,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Bun rieu/625.jpg,train,Bun rieu
+356f237307f912deb41c6794b6bc8ffb58597517ab272b9d57cb74016cb46d04,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Banh xeo/520.jpg,val,Banh xeo
+acb4c8dd1c730a3aac381a84f5e9c7ea954c2a36f0cd41a41193fe0117c2729b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Ca kho to/86.jpg,train,Ca kho to
+acb4c8dd1c730a3aac381a84f5e9c7ea954c2a36f0cd41a41193fe0117c2729b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Ca kho to/89.jpg,train,Ca kho to
+86a38c196e6a0635329e6a5997fa902dfd34cce3e12bffe5941b74a17992d2dc,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Canh chua/21.jpg,train,Canh chua
+86a38c196e6a0635329e6a5997fa902dfd34cce3e12bffe5941b74a17992d2dc,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Canh chua/27.jpg,train,Canh chua
+e8c568a41e542fee759491550135e6ca43964924eb3dda79f062975c68aff8cb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Canh chua/527.jpg,train,Canh chua
+e8c568a41e542fee759491550135e6ca43964924eb3dda79f062975c68aff8cb,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Canh chua/529.jpg,train,Canh chua
+cfbd569703d8f31881ab85004694123e176b642d7fccb7a53bdafd25c0df9d64,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Canh chua/574.jpg,train,Canh chua
+cfbd569703d8f31881ab85004694123e176b642d7fccb7a53bdafd25c0df9d64,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Ca kho to/391.jpg,val,Ca kho to
+d6d7d2ac4c72bd78403a2e4b631301145ee2d43de02742528c56e0b1fcc58c8b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Com tam/133.jpg,train,Com tam
+d6d7d2ac4c72bd78403a2e4b631301145ee2d43de02742528c56e0b1fcc58c8b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Com tam/139.jpg,train,Com tam
+b0e3696e84a7fc77da7e1bd1c3eff86e8ab4fa92cc670e3862a0cb6c6e8d691b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Hu tieu/499.jpg,train,Hu tieu
+b0e3696e84a7fc77da7e1bd1c3eff86e8ab4fa92cc670e3862a0cb6c6e8d691b,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Chao long/87.jpg,val,Chao long
+1c8568dc0ab4631dbfad14e20eb571914d5865227350107f442321cad5b8166d,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Hu tieu/597.jpg,train,Hu tieu
+1c8568dc0ab4631dbfad14e20eb571914d5865227350107f442321cad5b8166d,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Hu tieu/598.jpg,train,Hu tieu
+0cf43c4c26277e0f53e8ce0ae4b5c6362f006358f8428e335a3f8e7551109fba,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Mi quang/181.jpg,train,Mi quang
+0cf43c4c26277e0f53e8ce0ae4b5c6362f006358f8428e335a3f8e7551109fba,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Mi quang/880.jpg,train,Mi quang
+1265a4fcaa66ddd4263d372b0103911beed693cc43c6aeac0969910e0858fd7f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Mi quang/410.jpg,train,Mi quang
+1265a4fcaa66ddd4263d372b0103911beed693cc43c6aeac0969910e0858fd7f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Mi quang/826.jpg,val,Mi quang
+99c0ce2a8158b040cd0f93da18976a129362a2e8a718c83ad0bb424892c4c292,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Mi quang/788.jpg,train,Mi quang
+99c0ce2a8158b040cd0f93da18976a129362a2e8a718c83ad0bb424892c4c292,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Mi quang/852.jpg,train,Mi quang
+00cdceab3eab6e1a5063c80faedd003b93522bb3cc1f4d872675fc6d5c2f5671,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Train/Pho/737.jpg,train,Pho
+00cdceab3eab6e1a5063c80faedd003b93522bb3cc1f4d872675fc6d5c2f5671,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Pho/797.jpg,val,Pho
+410d808ea6abb2208c5cd6b4f701036c90e62b5e5819b8ae8ae4e01bb0e4b88f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Mi quang/58.jpg,val,Mi quang
+410d808ea6abb2208c5cd6b4f701036c90e62b5e5819b8ae8ae4e01bb0e4b88f,/kaggle/input/datasets/quandang/vietnamese-foods/Images/Validate/Mi quang/855.jpg,val,Mi quang
