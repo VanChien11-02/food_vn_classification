@@ -1,0 +1,5 @@
+.venv/
+.cache/
+.model-cache/
+.streamlit/secrets.toml
+__pycache__/
