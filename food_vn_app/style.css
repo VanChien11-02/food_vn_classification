@@ -1,0 +1,26 @@
+.block-container {
+    max-width: 74rem;
+    padding-top: 2.7rem;
+}
+
+.st-key-input-settings,
+.st-key-main-prediction {
+    background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.st-key-empty-preview {
+    min-height: 16rem;
+    text-align: center;
+}
+
+.st-key-input-photo img {
+    width: 100%;
+    max-height: 28rem;
+    object-fit: contain;
+    border-radius: 0.7rem;
+    background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+[data-testid="stProgress"] {
+    margin-bottom: -0.35rem;
+}
