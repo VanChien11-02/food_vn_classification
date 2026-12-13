@@ -1,5 +1,7 @@
 # Nhận dạng món ăn Việt Nam
 
+> **Kế hoạch V2 (đang triển khai):** [PLAN.md](docs/plan/PLAN.md) · [Task 1 — gộp dataset tự động](task1-dataset.ipynb). Giữ 30 lớp, mở rộng Train, giữ nguyên Val/Test V1. Các kết quả và mô hình được mô tả bên dưới là V1; chưa có kết quả V2. Không dùng notebook cũ để gộp V2.
+
 Đồ án **Xử lý ảnh số** nhận dạng 30 món Việt từ ảnh. Dự án so sánh **SVM** dùng đặc trưng HSV, HOG và FFT với **MobileNetV2** được tinh chỉnh trên ảnh món Việt. Các notebook lưu lại quy trình từ làm sạch dữ liệu đến đánh giá. Ứng dụng Streamlit dùng các mô hình đã huấn luyện để chạy demo trên CPU.
 
 ## Dùng thử
