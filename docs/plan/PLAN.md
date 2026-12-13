@@ -27,9 +27,11 @@ Kết quả lịch sử Task 7 trên cùng 5.006 ảnh Test: SVM Accuracy 32,26%
 |---|---|
 | [30VNFoods](https://www.kaggle.com/datasets/quandang/vietnamese-foods) | V1 chính thức; 25.136 ảnh gốc, 25.032 ảnh sau lọc exact |
 | [Vietnamese Food Combined 2026](https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026) | Nguồn bổ sung ưu tiên; công bố 40.432 ảnh, 103 lớp, có chồng lặp 30VNFoods |
-| [VinaFood21](https://uit-together.github.io/datasets/) | Tùy chọn nếu đã có dữ liệu và quyền sử dụng; 13.950 ảnh/21 lớp công bố |
+| [StreetFood](https://huggingface.co/datasets/HoagMin/Vietnamese_StreetFood_Dataset) | Bổ sung ưu tiên; khoảng 3.500 ảnh, 14 lớp, ZIP YOLO, 10 lớp mục tiêu, CC BY 4.0 công bố |
+| [ThanThoai9x Vietnamese Food Images](https://huggingface.co/datasets/ThanThoai9x/vietnamese-food-images) | Bổ sung có điều kiện; 34.104 ảnh/33 nhãn, 16 nhãn trùng trực tiếp, nhãn AI; CC BY-NC 4.0 công bố, ảnh Google Maps cần xác nhận quyền/điều khoản |
+| VinaFood21 | Tạm dừng: bản Kaggle sonbui25 ghi License Unknown, ít lớp trùng; mặc định tắt |
 
-Chỉ dùng các ảnh bổ sung thuộc 30 lớp V1. Không cộng trực tiếp số lượng ảnh nguồn. Chỉ đưa ảnh mới hợp lệ vào Train; giữ nguyên 2.499 Val và 5.006 Test của V1 để so sánh. Combined không được dùng làm External Test. VinaFood21 không bắt buộc tải nếu Combined đã đáp ứng nhu cầu.
+Chỉ dùng các ảnh bổ sung thuộc 30 lớp V1. Không cộng trực tiếp số lượng ảnh nguồn. Chỉ đưa ảnh mới hợp lệ vào Train; giữ nguyên 2.499 Val và 5.006 Test của V1 để so sánh. Combined không được dùng làm External Test. Không dùng StreetFood/ThanThoai làm tập đánh giá độc lập vì toàn bộ ảnh bổ sung hợp lệ được đưa vào Train V2.
 
 ### 2.1 Các bước
 
@@ -40,15 +42,17 @@ Chỉ dùng các ảnh bổ sung thuộc 30 lớp V1. Không cộng trực tiế
 - [x] Nhóm exact trùng khác nhãn giữa các ứng viên bổ sung: loại cả nhóm; cùng nhãn: giữ một bản. Với pHash chỉ là heuristic, ưu tiên V1 và giữ ảnh bổ sung đầu tiên theo thứ tự ổn định; không duyệt từng ảnh.
 - [x] Xuất manifest V2, mapping giữ nguyên, thống kê theo lớp/split/nguồn, nhật ký tổng hợp lý do loại, hình phân bố và ảnh minh họa. Ảnh bổ sung giữ byte gốc để dùng tiếp.
 
+- [ ] Chạy lại notebook với StreetFood và ThanThoai (chỉ bật nguồn đã xác nhận quyền); kiểm tra YAML 14 lớp, bỏ ảnh thiếu/sai nhãn hoặc nhiều lớp YOLO; ThanThoai chỉ nhận 16 nhãn rõ ràng, cờ is_food và quality_is_good, điểm hữu hạn; nếu toàn bộ điểm quan sát ở lớp mục tiêu thuộc [0,1] áp ngưỡng food/dish >= 0,85, nếu khác thang thì dùng cờ chất lượng và ghi cảnh báo. Không lưu metadata người đánh giá. Ghi revision nguồn, thống kê từng nguồn/lớp và chốt dataset sau lần chạy thật.
+
 ### 2.2 Điều kiện đạt
 
 V1 nguyên vẹn, đủ 30 lớp, Val/Test giữ đúng danh sách ảnh và nhãn; Train V2 = Train V1 + số ảnh mới. Ảnh mới có đường dẫn tồn tại, giải mã được, SHA256 duy nhất và không khớp pHash trong ngưỡng đã chọn với ảnh gốc hoặc ảnh mới trước đó. Các nguồn bắt buộc hoàn thành, số ảnh mới > 0, thống kê khớp manifest. Không tự động tuyên bố loại hết data leakage: V1 còn ứng viên gần trùng chưa xác minh, pHash có thể bỏ sót hoặc loại nhầm. Không sửa tập Test sau khi xem kết quả.
 
-Đầu ra local Kaggle: `/kaggle/working/task1_outputs/v2/` gồm `manifest_v2.csv`, `class_mapping.json`, `dataset_summary.json`, `cleaning_log.csv`, `class_counts.csv`, `label_mapping.csv`, `format_counts.csv`, `dimensions.csv`, `class_distribution.png`, `sample_images.png` và `added_images/`. Giữ ảnh V1 ở mount Kaggle, ảnh mới ở output. Task 2 phải đọc đúng hai root từ manifest. Không tự upload ảnh hay metadata công khai. Lưu output hợp lệ cho lần chạy sau trong phạm vi quyền sử dụng.
+Đầu ra lần bổ sung cuối: `/kaggle/working/task1_outputs/v2_final/` (giữ thư mục v2 cũ) gồm `manifest_v2.csv`, `class_mapping.json`, `dataset_summary.json`, `cleaning_log.csv`, `class_counts.csv`, `source_counts.csv`, `added_by_class_source.csv`, `label_mapping.csv`, `format_counts.csv`, `dimensions.csv`, `class_distribution.png`, `sample_images.png` và `added_images/`. Giữ ảnh V1 ở mount Kaggle, ảnh mới ở output. Task 2 phải đọc đúng hai root từ manifest. Không tự upload ảnh hay metadata công khai. Lưu output hợp lệ cho lần chạy sau trong phạm vi quyền sử dụng.
 
 Giấy phép: kiểm tra một lần theo nguồn trước khi sử dụng; Combined công bố CC BY-NC-SA 4.0, cần ghi công nguồn gốc/thành phần và tuân thủ điều khoản; VinaFood21 chỉ dùng bản được cấp quyền. Ghi nguồn và điều kiện sử dụng trong báo cáo, không xây dựng hệ thống quản trị giấy phép. Không công bố lại ảnh nếu chưa rõ quyền.
 
-**Trạng thái (13/12/2026):** Đạt kiểm tra kỹ thuật với 30VNFoods + Combined. Notebook Kaggle chạy đủ 5 cell, báo `passed`; 25.242 ảnh, 17.737 Train (+210, +1,20%), 2.499 Val, 5.006 Test, 30 lớp. Đối chiếu thống kê và notebook do nhóm cung cấp; chưa kiểm tra độc lập toàn bộ manifest/ảnh đầu ra. Combined chỉ bổ sung 210 ảnh do chồng lặp lớn. VinaFood21 vẫn là nguồn tùy chọn nếu có quyền truy cập; giữ bộ kết quả hiện tại, không huấn luyện lại trước khi nhóm chốt nguồn cuối cùng. [Báo cáo kết quả](../bao_cao_task1_v2.md).
+**Trạng thái (13/12/2026):** Đạt kiểm tra kỹ thuật với 30VNFoods + Combined. Notebook Kaggle chạy đủ 5 cell, báo `passed`; 25.242 ảnh, 17.737 Train (+210, +1,20%), 2.499 Val, 5.006 Test, 30 lớp. Đối chiếu thống kê và notebook do nhóm cung cấp; chưa kiểm tra độc lập toàn bộ manifest/ảnh đầu ra. Combined chỉ bổ sung 210 ảnh do chồng lặp lớn. Đã viết adapter StreetFood và ThanThoai, chưa chạy hai nguồn mới. VinaFood21 tạm dừng vì giấy phép Unknown; giữ bộ kết quả hiện tại, không huấn luyện lại trước khi nhóm chốt nguồn cuối cùng. [Báo cáo kết quả](../bao_cao_task1_v2.md).
 
 ## 3. Task 2 — Xử lý ảnh và pipeline
 
