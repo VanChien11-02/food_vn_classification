@@ -33,12 +33,12 @@ Chỉ dùng các ảnh bổ sung thuộc 30 lớp V1. Không cộng trực tiế
 
 ### 2.1 Các bước
 
-- [ ] Nạp manifest và mapping V1 từ revision `221599cf222c9d2469d238e9fb0b39e017162604`; kiểm tra số dòng, SHA256 manifest, split, nhãn và đường dẫn.
-- [ ] Chuẩn hóa tên lớp (bỏ dấu, không phân biệt hoa thường, dấu cách/gạch nối); chỉ nhận trùng tên hoặc alias rõ nghĩa đã khai báo. Bỏ nhãn mơ hồ, không suy đoán theo tên gần giống.
-- [ ] Đọc Combined Parquet theo revision cố định `695cc11845502d8af099f3e9a236d379e1a6eb48`, giải mã nhãn ClassLabel từ metadata shard; tùy chọn đọc VinaFood21 theo thư mục lớp.
-- [ ] Kiểm tra giải mã Pillow/OpenCV, loại ảnh lỗi. SHA256 để nhận diện tệp trùng tuyệt đối; pHash 64 bit, Hamming <= 4 để loại ảnh bổ sung nghi gần trùng. Kiểm tra với toàn bộ bộ gốc 30VNFoods (kể cả 104 ảnh từng loại) và các ảnh bổ sung đã giữ. Không thêm ảnh trùng/ gần trùng với Val/Test.
-- [ ] Nhóm exact trùng khác nhãn giữa các ứng viên bổ sung: loại cả nhóm; cùng nhãn: giữ một bản. Với pHash chỉ là heuristic, ưu tiên V1 và giữ ảnh bổ sung đầu tiên theo thứ tự ổn định; không duyệt từng ảnh.
-- [ ] Xuất manifest V2, mapping giữ nguyên, thống kê theo lớp/split/nguồn, nhật ký tổng hợp lý do loại, hình phân bố và ảnh minh họa. Ảnh bổ sung giữ byte gốc để dùng tiếp.
+- [x] Nạp manifest và mapping V1 từ revision `221599cf222c9d2469d238e9fb0b39e017162604`; kiểm tra số dòng, SHA256 manifest, split, nhãn và đường dẫn.
+- [x] Chuẩn hóa tên lớp (bỏ dấu, không phân biệt hoa thường, dấu cách/gạch nối); chỉ nhận trùng tên hoặc alias rõ nghĩa đã khai báo. Bỏ nhãn mơ hồ, không suy đoán theo tên gần giống.
+- [x] Đọc Combined Parquet theo revision cố định `695cc11845502d8af099f3e9a236d379e1a6eb48`, giải mã nhãn ClassLabel từ metadata shard; tùy chọn đọc VinaFood21 theo thư mục lớp.
+- [x] Kiểm tra giải mã Pillow/OpenCV, loại ảnh lỗi. SHA256 để nhận diện tệp trùng tuyệt đối; pHash 64 bit, Hamming <= 4 để loại ảnh bổ sung nghi gần trùng. Kiểm tra với toàn bộ bộ gốc 30VNFoods (kể cả 104 ảnh từng loại) và các ảnh bổ sung đã giữ. Không thêm ảnh trùng/ gần trùng với Val/Test.
+- [x] Nhóm exact trùng khác nhãn giữa các ứng viên bổ sung: loại cả nhóm; cùng nhãn: giữ một bản. Với pHash chỉ là heuristic, ưu tiên V1 và giữ ảnh bổ sung đầu tiên theo thứ tự ổn định; không duyệt từng ảnh.
+- [x] Xuất manifest V2, mapping giữ nguyên, thống kê theo lớp/split/nguồn, nhật ký tổng hợp lý do loại, hình phân bố và ảnh minh họa. Ảnh bổ sung giữ byte gốc để dùng tiếp.
 
 ### 2.2 Điều kiện đạt
 
@@ -48,7 +48,7 @@ V1 nguyên vẹn, đủ 30 lớp, Val/Test giữ đúng danh sách ảnh và nh�
 
 Giấy phép: kiểm tra một lần theo nguồn trước khi sử dụng; Combined công bố CC BY-NC-SA 4.0, cần ghi công nguồn gốc/thành phần và tuân thủ điều khoản; VinaFood21 chỉ dùng bản được cấp quyền. Ghi nguồn và điều kiện sử dụng trong báo cáo, không xây dựng hệ thống quản trị giấy phép. Không công bố lại ảnh nếu chưa rõ quyền.
 
-**Trạng thái:** đang triển khai; chưa có số ảnh V2 thật và chưa chốt Task 1 cho đến khi Kaggle chạy thành công.
+**Trạng thái (13/12/2026):** Đạt kiểm tra kỹ thuật với 30VNFoods + Combined. Notebook Kaggle chạy đủ 5 cell, báo `passed`; 25.242 ảnh, 17.737 Train (+210, +1,20%), 2.499 Val, 5.006 Test, 30 lớp. Đối chiếu thống kê và notebook do nhóm cung cấp; chưa kiểm tra độc lập toàn bộ manifest/ảnh đầu ra. Combined chỉ bổ sung 210 ảnh do chồng lặp lớn. VinaFood21 vẫn là nguồn tùy chọn nếu có quyền truy cập; giữ bộ kết quả hiện tại, không huấn luyện lại trước khi nhóm chốt nguồn cuối cùng. [Báo cáo kết quả](../bao_cao_task1_v2.md).
 
 ## 3. Task 2 — Xử lý ảnh và pipeline
 

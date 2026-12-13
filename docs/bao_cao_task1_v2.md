@@ -1,6 +1,6 @@
 # Task 1 V2 — Gộp dữ liệu tự động
 
-Trạng thái: notebook đã soạn, chưa chạy Kaggle thật. Không có số liệu V2 được xác nhận.
+**Trạng thái (13/12/2026):** Đạt kiểm tra kỹ thuật trên Kaggle với Combined. Kết quả đối chiếu từ notebook đã chạy và ba tệp `dataset_summary.json`, `class_counts.csv`, `label_mapping.csv` do nhóm cung cấp. VinaFood21 chưa chạy.
 
 - Notebook: [task1-dataset.ipynb](../task1-dataset.ipynb).
 - V1: 25.032 ảnh (17.527 Train / 2.499 Val / 5.006 Test), 30 lớp. Giữ nguyên toàn bộ manifest và class ID.
@@ -17,4 +17,31 @@ Trạng thái: notebook đã soạn, chưa chạy Kaggle thật. Không có số
 
 ## Kết quả
 
-Chưa chạy dữ liệu thật; không suy đoán số ảnh mới hay Accuracy V2. Các số liệu V1 là kết quả lịch sử. Xem [kế hoạch](plan/PLAN.md). Các nguồn và điều kiện sử dụng cần ghi trong báo cáo cuối; không phân phối lại ảnh khi chưa đủ quyền.
+Notebook chạy đủ 5 cell code, không có output lỗi; cell cuối báo `status: passed`. Đã xác thực SHA256 ảnh V1 và lập chỉ mục 25.136 ảnh gốc theo console notebook. Có hai loại cảnh báo JPEG byte dư, không gây lỗi giải mã. Tổng theo lớp/split khớp summary.
+
+| Tập | V1 | V2 | Tăng |
+|---|---:|---:|---:|
+| Train | 17.527 | 17.737 | 210 |
+| Val | 2.499 | 2.499 | 0 |
+| Test | 5.006 | 5.006 | 0 |
+| Tổng | 25.032 | 25.242 | 210 |
+
+Train tăng 1,20%; toàn bộ dataset tăng 0,84%. Giữ 30 lớp.
+
+| Kết quả lọc Combined | Số ảnh |
+|---|---:|
+| Tổng | 40.432 |
+| Nhãn ngoài 30 lớp | 15.562 |
+| Trùng SHA256 với ảnh gốc | 24.658 |
+| Nghi gần trùng pHash với ảnh gốc | 2 |
+| Bổ sung vào Train | 210 |
+
+103 nhãn nguồn, 30 nhãn ánh xạ thành công, 24.870 ảnh thuộc lớp mục tiêu. Trong đó 99,15% trùng SHA256. Không có lý do loại ảnh lỗi trong summary. 21 lớp có bổ sung, 9 lớp không có ảnh mới. Lớp tăng nhiều nhất: Xoi xeo +59 (366 lên 425), Banh trang nuong +30, Banh gio +21, Chao long +21, Cao lau +20, Bun thit nuong +15, Bun mam +14, Banh can +11; 13 lớp còn lại +19.
+
+## Nhận xét và bàn giao
+
+- Đạt tiêu chí kỹ thuật theo output notebook; chưa tải/kiểm chứng độc lập toàn bộ manifest V2 và byte của ảnh mới. Không khẳng định đã loại hết near duplicate hoặc nhãn sai. Chưa có kết quả huấn luyện V2.
+- Combined có độ chồng lặp cao vì chứa 30VNFoods. Không nới ngưỡng pHash hoặc tăng số lớp để làm đẹp số lượng.
+- Giữ output hiện tại; nếu có quyền sử dụng VinaFood21, có thể chạy thêm một lần trước khi chốt nguồn cuối và huấn luyện, dùng output mới để bảo toàn kết quả hiện tại. Nếu thư mục dùng mã số thay cho tên món, đối chiếu bảng nhãn tác giả trước khi dùng; không tự suy đoán. Không cần duyệt từng ảnh.
+- Lưu `manifest_v2.csv`, `class_mapping.json` và `added_images/` cùng nhau cho Task 2; không công bố ảnh khi quyền phân phối chưa rõ. Không cần sửa notebook cho kết quả Combined hiện tại.
+- [Combined dataset card](https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026), [VinaFood21](https://uit-together.github.io/datasets/), [kế hoạch](plan/PLAN.md).
