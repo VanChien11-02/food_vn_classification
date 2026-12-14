@@ -1,86 +1,105 @@
-# PLAN — Nhận dạng món ăn Việt Nam (V2, tinh gọn)
+# PLAN — Nhận dạng món ăn Việt Nam (V2 Final)
 
-**Môn học:** Xử lý ảnh số.  
-**Quyết định mới:** Mở rộng dữ liệu để cải thiện khả năng nhận dạng; làm sạch tự động, không duyệt từng ảnh. Giữ 30 lớp, hai mô hình và demo hiện có. Không bảo đảm Accuracy sẽ tăng trước thực nghiệm.
+**Môn học:** Xử lý ảnh số. **Task 1: hoàn thành và lưu snapshot.** Task 2: hoàn thành theo notebook và pipeline_check.json đã chạy. Task 3: hoàn thành, CNN V2 Fine-tune 15 và SVM A5 V2 đã khóa bằng Validation. Task 4: hoàn thành theo notebook thực tế và log upload. Task 5: hoàn thành phần tích hợp demo local.
 
 ## 1. Phạm vi và kết quả kế thừa
 
-- Phân loại một ảnh có món chính vào một trong 30 lớp, giữ nguyên class ID của V1.
-- SVM RBF A5 (HSV + HOG + FFT) làm baseline; MobileNetV2 fine-tuned làm mô hình chính.
-- Streamlit: ảnh JPG/PNG, tên món, điểm dự đoán, Top-3; giữ chức năng phụ đang ổn định.
-- V1 là mốc so sánh, không xóa notebook, manifest, checkpoint hay kết quả V1.
+- Phân loại ảnh một món chính trong 30 lớp cố định. SVM RBF A5 (HSV + HOG + FFT) làm baseline, MobileNetV2 fine-tuned làm mô hình chính; giữ Streamlit hiện có.
+- V1 là đối chứng; giữ nguyên notebook, checkpoint và số liệu lịch sử. Không ghi đè artifact V1.
+- V1 Test: SVM Accuracy 32,26%, Macro-F1 31,05%; MobileNetV2 Accuracy 72,81%, Macro-F1 73,20%, Top-3 89,29%. Kết quả Validation xem Task 3; kết quả Test V2 đã có tại Task 4. Không so sánh Validation V2 với Test V1.
 
-| V1 | Số ảnh |
-|---|---:|
-| Train | 17.527 |
-| Validation | 2.499 |
-| Test | 5.006 |
-| Tổng | 25.032 |
+## 2. Task 1 — Dataset V2 Final [HOÀN THÀNH]
 
-Kết quả lịch sử Task 7 trên cùng 5.006 ảnh Test: SVM Accuracy 32,26%, Macro-F1 31,05%; MobileNetV2 Accuracy 72,81%, Macro-F1 73,20%, Top-3 Accuracy 89,29%. Đây không phải số liệu V2.
+| Tập | V1 | V2 Final | Tăng |
+|---|---:|---:|---:|
+| Train | 17.527 | 17.796 | 269 |
+| Val | 2.499 | 2.499 | 0 |
+| Test | 5.006 | 5.006 | 0 |
+| Tổng | 25.032 | 25.301 | 269 |
 
-## 2. Task 1 — Gộp và làm sạch dataset V2
+- [x] Giữ 30 lớp và mapping V1; dùng manifest V1 đã lọc SHA256 từ 25.136 ảnh gốc.
+- [x] Chuẩn hóa nhãn theo lớp, không duyệt từng ảnh. Combined 40.432 ảnh nguồn, giữ 210; StreetFood 3.526 ảnh nguồn, giữ 59. Bỏ ThanThoai9x (gated, chưa có quyền) và VinaFood21 (License Unknown của bản Kaggle, ít lớp trùng).
+- [x] Kiểm tra giải mã Pillow/OpenCV, SHA256, pHash 64 bit Hamming <= 4 với toàn bộ ảnh gốc (kể cả 104 ảnh loại) và ảnh bổ sung. StreetFood chỉ nhận ảnh có một loại nhãn YOLO hợp lệ; không huấn luyện YOLO.
+- [x] Kiểm chứng số lượng, đường dẫn, SHA256 lưu trong manifest, mapping và tập Val/Test không đổi. Notebook 5 cell báo passed; 269 ảnh bổ sung vào Train. Không tuyên bố loại hết gần trùng hay nhãn sai; pHash là heuristic.
+- [x] Lưu snapshot lên Hugging Face: upload script đã kiểm tra từng ảnh bổ sung, đóng ZIP, upload và tải lại kiểm chứng SHA256 manifest/ZIP. Căn cứ receipt người dùng cung cấp, không phải lần tải độc lập repo Private.
+- [x] Đóng phạm vi dữ liệu: không tìm thêm nguồn, không chạy lại Task 1 khi Kaggle reset.
 
-**Notebook mới:** [task1-dataset.ipynb](../../task1-dataset.ipynb). Chạy Kaggle CPU, Internet On. Một notebook, chạy tuần tự, không có các Task 1A/1B/1C/1D hay quy trình duyệt ảnh.
+### Snapshot cố định
 
-| Nguồn | Vai trò |
-|---|---|
-| [30VNFoods](https://www.kaggle.com/datasets/quandang/vietnamese-foods) | V1 chính thức; 25.136 ảnh gốc, 25.032 ảnh sau lọc exact |
-| [Vietnamese Food Combined 2026](https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026) | Nguồn bổ sung ưu tiên; công bố 40.432 ảnh, 103 lớp, có chồng lặp 30VNFoods |
-| [StreetFood](https://huggingface.co/datasets/HoagMin/Vietnamese_StreetFood_Dataset) | Bổ sung ưu tiên; khoảng 3.500 ảnh, 14 lớp, ZIP YOLO, 10 lớp mục tiêu, CC BY 4.0 công bố |
-| [ThanThoai9x Vietnamese Food Images](https://huggingface.co/datasets/ThanThoai9x/vietnamese-food-images) | Bổ sung có điều kiện; 34.104 ảnh/33 nhãn, 16 nhãn trùng trực tiếp, nhãn AI; CC BY-NC 4.0 công bố, ảnh Google Maps cần xác nhận quyền/điều khoản |
-| VinaFood21 | Tạm dừng: bản Kaggle sonbui25 ghi License Unknown, ít lớp trùng; mặc định tắt |
+- Dataset repo: `vchiendev/food_vn_classification_v2` (repo_type=dataset; cache Private theo thiết kế upload).
+- Revision: `ee12c45ef196d74687012461b11f1e53d4ceb823`. [Commit](https://huggingface.co/datasets/vchiendev/food_vn_classification_v2/commit/ee12c45ef196d74687012461b11f1e53d4ceb823).
+- Manifest SHA256: `aaf88adc1f86fb36b7dd9c666104d31b21c9486c8a4f10b0499ee1fd08e6794e`.
+- added_images.zip SHA256: `579128879b5c7cf8dac3e12464acc8d97e72f21cfabfb021dfa2678dffea25a7`.
+- Combined: `695cc11845502d8af099f3e9a236d379e1a6eb48`; StreetFood: `72f40957172d98245bf180ba46e55cac190daba8`; V1: `221599cf222c9d2469d238e9fb0b39e017162604`.
+- Task 2 dùng Kaggle Secret HF_TOKEN có quyền đọc; mount `quandang/vietnamese-foods` + giải nén ZIP 269 ảnh. Định vị qua `root_key`, `relative_path`, không dùng đường dẫn tuyệt đối session cũ. Không lưu token ra file.
+- Nguồn: [30VNFoods](https://www.kaggle.com/datasets/quandang/vietnamese-foods), [Combined](https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026), [StreetFood](https://huggingface.co/datasets/HoagMin/Vietnamese_StreetFood_Dataset). Giữ ghi công và điều kiện nguồn; Combined công bố CC BY-NC-SA 4.0, StreetFood CC BY 4.0. Cache Private không thay thế quyền sử dụng. Không công bố lại ảnh khi chưa rõ quyền.
 
-Chỉ dùng các ảnh bổ sung thuộc 30 lớp V1. Không cộng trực tiếp số lượng ảnh nguồn. Chỉ đưa ảnh mới hợp lệ vào Train; giữ nguyên 2.499 Val và 5.006 Test của V1 để so sánh. Combined không được dùng làm External Test. Không dùng StreetFood/ThanThoai làm tập đánh giá độc lập vì toàn bộ ảnh bổ sung hợp lệ được đưa vào Train V2.
+## 3. Task 2 — Pipeline và xử lý ảnh [HOÀN THÀNH]
 
-### 2.1 Các bước
+- [x] Chạy `task2-data-pipeline-v2.ipynb`: tải đúng revision, kiểm tra checksum manifest/ZIP, so sánh mapping và tập V1 với manifest gốc, giải nén 269 ảnh, kiểm tra hash từng ảnh mới và đường dẫn toàn bộ dữ liệu. Không quét lại pHash toàn bộ.
+- [x] Dùng lại các hàm V1: đọc OpenCV BGR -> RGB, resize RGB 224x224 trực tiếp cho CNN/HSV, resize trực tiếp 128x128 -> gray cho HOG/FFT; INTER_AREA khi thu nhỏ, INTER_LINEAR khi phóng. CNN nhận RGB uint8 ở đầu vào; chuẩn hóa MobileNetV2 trong mô hình đúng cấu hình V1, augmentation chỉ Train ở Task 3.
+- [x] HSV 32 (16+8+8 bins), HOG 1764, FFT 16; giữ đúng thứ tự vector 1812 và tham số V1. Kiểm tra đầu vào/đầu ra trên ảnh Train. Không fit scaler ở Task 2.
+- [x] Minh họa trước/sau với histogram kênh V, CLAHE, Gaussian, Sobel/Canny, phổ FFT, HOG; tái sử dụng kết quả Task 3 V1 cho lý thuyết. Phân biệt minh họa và pipeline mô hình thực sự. Không áp toàn bộ phép lọc vào ảnh train, không thêm morphology/thuật toán không cần thiết.
+- [x] Lưu module dùng chung, cấu hình, thống kê kiểm tra và hình minh họa. Chỉ đánh dấu hoàn thành khi notebook chạy thật, kiểm tra passed. Không cần upload lại ảnh V2.
 
-- [x] Nạp manifest và mapping V1 từ revision `221599cf222c9d2469d238e9fb0b39e017162604`; kiểm tra số dòng, SHA256 manifest, split, nhãn và đường dẫn.
-- [x] Chuẩn hóa tên lớp (bỏ dấu, không phân biệt hoa thường, dấu cách/gạch nối); chỉ nhận trùng tên hoặc alias rõ nghĩa đã khai báo. Bỏ nhãn mơ hồ, không suy đoán theo tên gần giống.
-- [x] Đọc Combined Parquet theo revision cố định `695cc11845502d8af099f3e9a236d379e1a6eb48`, giải mã nhãn ClassLabel từ metadata shard; tùy chọn đọc VinaFood21 theo thư mục lớp.
-- [x] Kiểm tra giải mã Pillow/OpenCV, loại ảnh lỗi. SHA256 để nhận diện tệp trùng tuyệt đối; pHash 64 bit, Hamming <= 4 để loại ảnh bổ sung nghi gần trùng. Kiểm tra với toàn bộ bộ gốc 30VNFoods (kể cả 104 ảnh từng loại) và các ảnh bổ sung đã giữ. Không thêm ảnh trùng/ gần trùng với Val/Test.
-- [x] Nhóm exact trùng khác nhãn giữa các ứng viên bổ sung: loại cả nhóm; cùng nhãn: giữ một bản. Với pHash chỉ là heuristic, ưu tiên V1 và giữ ảnh bổ sung đầu tiên theo thứ tự ổn định; không duyệt từng ảnh.
-- [x] Xuất manifest V2, mapping giữ nguyên, thống kê theo lớp/split/nguồn, nhật ký tổng hợp lý do loại, hình phân bố và ảnh minh họa. Ảnh bổ sung giữ byte gốc để dùng tiếp.
+**Nghiệm thu Task 2:** `pipeline_check.json` báo `passed`; 4 cell thực thi thành công, 299 ảnh Train (269 mới + 30 V1) kiểm thử hai đầu vào. Snapshot đã tải thành công trên Kaggle. Xem `bao_cao_task2_v2.md`. Không tính lại SHA256 ảnh V1 hoặc tuyên bố đã kiểm thử mọi pixel.
 
-- [ ] Chạy lại notebook với StreetFood và ThanThoai (chỉ bật nguồn đã xác nhận quyền); kiểm tra YAML 14 lớp, bỏ ảnh thiếu/sai nhãn hoặc nhiều lớp YOLO; ThanThoai chỉ nhận 16 nhãn rõ ràng, cờ is_food và quality_is_good, điểm hữu hạn; nếu toàn bộ điểm quan sát ở lớp mục tiêu thuộc [0,1] áp ngưỡng food/dish >= 0,85, nếu khác thang thì dùng cờ chất lượng và ghi cảnh báo. Không lưu metadata người đánh giá. Ghi revision nguồn, thống kê từng nguồn/lớp và chốt dataset sau lần chạy thật.
+## 4. Task 3 — Huấn luyện mô hình [HOÀN THÀNH]
 
-### 2.2 Điều kiện đạt
+- [x] Task 3A: MobileNetV2 V2. Lần đầu `4928ecf53409` đã train, chọn Fine-tuned, Accuracy Val 73,2293%, Macro-F1 73,5064%, Top-3 89,5958%; receipt `local_only`. Nhóm đã chạy lại từ đầu với UPLOAD_HF=True, run mới `2929982831d1`, receipt `uploaded_and_verified`, commit `096d3cf3703d3422e64972adb071afb63b890e02`. Summary run mới đã đối chiếu SHA256 đúng receipt; Fine-tuned được chọn, Val Accuracy 72,9892%, Macro-P 74,7927%, Macro-R 73,3096%, Macro-F1 73,2832%, Top-3 89,3958%. Không dùng metrics lần đầu cho checkpoint mới. Chưa tải độc lập model_config của run mới.
+- [x] Task 3B: SVM A5 V2, run `776df2882cd8`. Notebook thực thi thành công. SVC RBF C=10 gamma=scale, StandardScaler từng nhóm fit Train, trọng số 1/sqrt(d), không PCA. Cache V1 kiểm tra checksum/nhãn/thứ tự, 30 vector kiểm tra lại có max abs diff=0, chỉ trích xuất thêm 269 ảnh ngoài mẫu kiểm tra. X_train=(17796,1812), X_val=(2499,1812). Fit 391,6074 s; nạp lại model kiểm tra 20 mẫu. Val: Accuracy 33,5734%, Macro-P 32,9240%, Macro-R 32,8757%, Macro-F1 32,4014%, Top-3 55,1821%. 839/2499 ảnh đúng. Score SVC OVR không phải xác suất.
+- [x] Lưu hai mô hình riêng trong `vchiendev/food_vn_classification_models_v2` (Private theo code). Không ghi đè V1. Xác nhận dựa trên receipt CNN và output notebook SVM, chưa tải độc lập repo Private.
+- [x] Đọc summary run CNN mới, xác nhận SHA256 của file summary, revision dataset, số Train/Val, selected_checkpoint và checksum được ghi trong summary khớp receipt upload; ghi metrics đúng run. Chưa tải độc lập checkpoint hoặc model_config.
+- [x] Task 3C: dùng lại checkpoint Frozen run 2929982831d1; thử Fine-tuning tối đa 15 epoch. Run `291273c0834b`, Val Accuracy 73,5094%, Macro-P 74,8312%, Macro-R 73,6675%, Macro-F1 73,6765%, Top-3 90,1961%. Tăng 0,3934 điểm % Macro-F1 so với run 8 epoch đã upload. Summary báo passed, chưa đánh giá Test; receipt uploaded_and_verified, SHA256 file summary khớp, checkpoint hash và revision nhất quán với selection.
+- [x] Khóa CNN V2 `fine_tuned_15_best.keras` và SVM V2 `svm_pipeline.joblib`. Chọn CNN V2 theo Validation, không tuning tiếp hoặc chọn theo Test. V1 vẫn là đối chứng và có Val Macro-F1 cao hơn CNN V2 (73,86% vs 73,68%); nếu chọn mô hình mặc định giữa V1/V2 theo Val Macro-F1 thì giữ V1. Có thể trình bày cả hai phiên bản trong demo, không dùng Test để đổi quyết định.
 
-V1 nguyên vẹn, đủ 30 lớp, Val/Test giữ đúng danh sách ảnh và nhãn; Train V2 = Train V1 + số ảnh mới. Ảnh mới có đường dẫn tồn tại, giải mã được, SHA256 duy nhất và không khớp pHash trong ngưỡng đã chọn với ảnh gốc hoặc ảnh mới trước đó. Các nguồn bắt buộc hoàn thành, số ảnh mới > 0, thống kê khớp manifest. Không tự động tuyên bố loại hết data leakage: V1 còn ứng viên gần trùng chưa xác minh, pHash có thể bỏ sót hoặc loại nhầm. Không sửa tập Test sau khi xem kết quả.
+### Artifact bàn giao
 
-Đầu ra lần bổ sung cuối: `/kaggle/working/task1_outputs/v2_final/` (giữ thư mục v2 cũ) gồm `manifest_v2.csv`, `class_mapping.json`, `dataset_summary.json`, `cleaning_log.csv`, `class_counts.csv`, `source_counts.csv`, `added_by_class_source.csv`, `label_mapping.csv`, `format_counts.csv`, `dimensions.csv`, `class_distribution.png`, `sample_images.png` và `added_images/`. Giữ ảnh V1 ở mount Kaggle, ảnh mới ở output. Task 2 phải đọc đúng hai root từ manifest. Không tự upload ảnh hay metadata công khai. Lưu output hợp lệ cho lần chạy sau trong phạm vi quyền sử dụng.
+| Nhánh | Run | Revision | Thư mục |
+|---|---|---|---|
+| CNN V2 baseline 8 epoch | 2929982831d1 | `096d3cf3703d3422e64972adb071afb63b890e02` | `task3_outputs/v2_final/cnn/2929982831d1` |
+| CNN V2 khóa cuối | 291273c0834b | `45f471956721e0e171cb4e51a4b483fc53d78399` | `task3_outputs/v2_final/cnn_extended/291273c0834b` |
+| SVM A5 V2 | 776df2882cd8 | `a487d7a43c139dab2a840befe57dd0c64ae91517` | `task3_outputs/v2_final/svm/776df2882cd8` |
 
-Giấy phép: kiểm tra một lần theo nguồn trước khi sử dụng; Combined công bố CC BY-NC-SA 4.0, cần ghi công nguồn gốc/thành phần và tuân thủ điều khoản; VinaFood21 chỉ dùng bản được cấp quyền. Ghi nguồn và điều kiện sử dụng trong báo cáo, không xây dựng hệ thống quản trị giấy phép. Không công bố lại ảnh nếu chưa rõ quyền.
+- CNN V2 khóa cuối `fine_tuned_15_best.keras` SHA256: `f1a03d7a59f74f50a321082df3ea37b22b351b3a3780f9cca147e51bae987e0f`. Summary SHA256 `7da6a0cd8de746d700b6d4f84150e21916d4fad17063148ba6a71a9e6c7f8ed8`; `cnn_selection.json` báo `locked`, `selected=trial_15`.
+- SVM `svm_pipeline.joblib` SHA256: `fc56240b028e7bc1c2f881820441251b4968b49695cd79c3d89f7117bfda4136`.
+- CNN `fine_tuned_best.keras` SHA256: `ed8ee3187af3fcd58b19cc74662129b01e9a6c4daa5a4c4af54288db3fc21ea5`.
+- CNN `frozen_best.keras` SHA256: `ad5fa6d92a09ded8166179544282ec749975eca7b1e25a93d9ef1149146993e6`.
+- CNN `cnn_summary.json` SHA256: `49c3241cd5328b0e033cec6517bbe19ef0433717904c94a10ebbab7eaceb8b5b`. Summary mới khớp SHA256 này, chọn `fine_tuned_best.keras` của run `2929982831d1`.
+- SVM V1 Val (Task 6B A5): Accuracy 33,4534%, Macro-F1 32,2581%; V2 tăng khoảng 0,12 và 0,14 điểm phần trăm. Mức tăng nhỏ, không khẳng định ý nghĩa thống kê.
+- Hai lần CNN V2 tối đa 8 epoch thấp hơn V1 trên Val (run mới giảm khoảng 0,64 điểm % Accuracy và 0,58 điểm % Macro-F1). CNN V2 khóa cuối có Val Macro-F1 73,6765%. Test V2 xem Task 4; không đủ bằng chứng quy nguyên nhân cho dữ liệu hoặc khẳng định ý nghĩa thống kê. Không cần quay lại Task 1.
 
-**Trạng thái (13/12/2026):** Đạt kiểm tra kỹ thuật với 30VNFoods + Combined. Notebook Kaggle chạy đủ 5 cell, báo `passed`; 25.242 ảnh, 17.737 Train (+210, +1,20%), 2.499 Val, 5.006 Test, 30 lớp. Đối chiếu thống kê và notebook do nhóm cung cấp; chưa kiểm tra độc lập toàn bộ manifest/ảnh đầu ra. Combined chỉ bổ sung 210 ảnh do chồng lặp lớn. Đã viết adapter StreetFood và ThanThoai, chưa chạy hai nguồn mới. VinaFood21 tạm dừng vì giấy phép Unknown; giữ bộ kết quả hiện tại, không huấn luyện lại trước khi nhóm chốt nguồn cuối cùng. [Báo cáo kết quả](../bao_cao_task1_v2.md).
+## 5. Task 4 — Đánh giá và phân tích [HOÀN THÀNH]
 
-## 3. Task 2 — Xử lý ảnh và pipeline
+Notebook thực tế `task4-evaluation-v2(2).ipynb` (5 cell code thực thi, không lỗi); run `ff9176e059b5`. Đánh giá checkpoint đã khóa, không fit hoặc chọn theo Test. Snapshot, mapping, checksum, Test cache được kiểm chứng theo notebook. Số liệu V1 là lịch sử Task 7, không chạy lại.
 
-- [ ] Tận dụng Task 2/3/4A V1; đọc manifest V2 và đúng root ảnh, dùng mapping cũ. Không chia lại dữ liệu.
-- [ ] MobileNetV2: RGB 224x224, chuẩn hóa đúng pipeline (không normalize hai lần), augmentation chỉ Train.
-- [ ] SVM: HSV RGB 224x224; HOG, FFT trên gray 128x128; giữ thứ tự đặc trưng và fit scaler chỉ Train.
-- [ ] Tận dụng Histogram, CLAHE/Gamma, Gaussian/Median, Sobel/Canny, FFT và hình minh họa Task 3. Phân biệt phép minh họa với preprocessing thực sự sử dụng.
-- [ ] Kiểm tra sample input/output và minh họa so sánh preprocessing. Không thêm erosion/dilation, Watershed, SIFT/SURF hoặc các thuật toán không cần thiết.
+- [x] Đánh giá trên cùng 5.006 ảnh Test V1. Đã có Accuracy, macro Precision/Recall/F1, Top-3, confusion matrix, per-class CSV, top confusions CSV, ảnh đúng/sai và phân tích giới hạn.
+- [x] So sánh V1–V2, SVM–CNN theo cùng tập đánh giá. Test V1 đã từng dùng trước đó, không phải tập mới độc lập. Mức tăng nhỏ; CNN V2 thay đổi cả dữ liệu và giới hạn fine-tuning, không thể quy toàn bộ cải thiện cho 269 ảnh mới.
+- [x] Robustness trên 600 ảnh (20/lớp, seed 42), Gaussian Blur 7×7, sigmaX=sigmaY=2 trên RGB gốc trước resize. Accuracy SVM 33,6667% → 22,8333% (−10,8333 điểm %); CNN 73,0000% → 72,1667% (−0,8333 điểm %). SVM clean cache max abs diff=0 và 0 dự đoán khác biệt. Không chọn lại model. Không mở rộng thêm thí nghiệm; chưa chạy ablation riêng preprocessing V2, không coi minh họa là chứng minh tăng Accuracy.
+- [x] Kiểm tra JSON và CSV đính kèm khớp toàn bộ chỉ số; summary khớp output cuối. Đã viết `bao_cao_task4_v2.md` và trích 7 hình từ notebook thực tế. Không suy ra số liệu per-class chính xác từ màu heatmap; CSV chi tiết lưu tại artifact Task 4.
+- [x] Log cuối notebook ghi `uploaded_and_verified`, revision `34cc1fffccb0603b1aa90fbdbb0b20e5ef66d3c4`. Receipt `hf_upload_info(1).json` gửi kèm thuộc dataset Task 1, không phải receipt Task 4. Xác nhận Task 4 dựa trên log và code kiểm chứng upload; chưa tải độc lập repo Private. Có thể lưu thêm `final_hf_upload_info.json` của Task 4 làm minh chứng, không cần chạy lại đánh giá.
 
-## 4. Task 3 — Huấn luyện mô hình
+### Kết quả Test chính thức
 
-- [ ] Huấn luyện lại MobileNetV2 với Train V2 và chọn checkpoint trên Val V1; giữ cấu hình V1 để so sánh tác động dữ liệu (ghi seed, epoch, batch, optimizer, LR, augmentation và tiêu chí chọn).
-- [ ] Huấn luyện lại SVM A5 trên V2; tái sử dụng code trích xuất HSV/HOG/FFT, fit trên Train V2, dùng Val chọn nếu cần. kNN chỉ đối chứng phụ, không mở rộng.
-- [ ] Lưu checkpoint V2 riêng, không ghi đè V1; biểu đồ Train/Val Loss, Accuracy và thông số.
-- [ ] Nếu thay đổi hyperparameter/kiến trúc, tách kết quả thành thí nghiệm khác, không quy toàn bộ cải thiện cho dữ liệu.
+| Mô hình | Accuracy (%) | Macro-P (%) | Macro-R (%) | Macro-F1 (%) | Top-3 (%) | Đúng/5006 |
+|---|---:|---:|---:|---:|---:|---:|
+| SVM V1 | 32,2613 | 31,4498 | 31,3854 | 31,0465 | 53,1163 | 1615 |
+| SVM V2 | 32,3212 | 31,7015 | 31,6027 | 31,2761 | 53,5158 | 1618 |
+| CNN V1 | 72,8126 | 74,3678 | 73,0526 | 73,1986 | 89,2928 | 3645 |
+| CNN V2 Fine-tune 15 | 73,0923 | 74,8388 | 73,3165 | 73,6221 | 89,8122 | 3659 |
 
-## 5. Task 4 — Đánh giá
+- SVM V2 Accuracy tăng 0,0599, Macro-F1 tăng 0,2296 điểm %. CNN V2 Accuracy tăng 0,2797, Macro-F1 tăng 0,4235, Top-3 tăng 0,5194 điểm %. Không khẳng định ý nghĩa thống kê; không dùng Test để đổi quyết định chọn mô hình mặc định theo Validation.
+- Repo: `vchiendev/food_vn_classification_models_v2`; revision `34cc1fffccb0603b1aa90fbdbb0b20e5ef66d3c4`; path `task4_outputs/v2_final/ff9176e059b5`. [Kết quả Task 4](https://huggingface.co/vchiendev/food_vn_classification_models_v2/tree/34cc1fffccb0603b1aa90fbdbb0b20e5ef66d3c4/task4_outputs/v2_final/ff9176e059b5).
+- Lưu metrics, predictions, confusion matrix, robustness, config và checksums; hình ảnh món ăn chỉ giữ local. Không chạy lại Task 4 hoặc tinh chỉnh checkpoint theo Test.
 
-- [ ] Đánh giá trên cùng Test V1, sau khi đã khóa mô hình bằng Val. Báo cáo Accuracy, macro Precision/Recall/F1, Top-3, Confusion Matrix, per-class và ảnh đúng/sai.
-- [ ] So sánh V1 vs V2 (cùng kiến trúc, split đánh giá), SVM vs CNN. Báo cáo kết quả thật dù giảm; không chọn model theo Test. Test V1 đã từng được xem và có nguy cơ gần trùng tồn dư, không gọi là tập hoàn toàn mới.
-- [ ] Tận dụng kết quả Task 3, 6B/6C V1 để giải thích lý thuyết/robustness lịch sử; nếu trình bày là kết quả V2 thì phải chạy lại tương ứng. Chọn một minh chứng robustness hoặc ablation cho V2 (không thêm external test lớn). Nếu thiếu so sánh preprocessing trên phân loại, thực hiện tối đa một đối chứng trên Val, ví dụ RGB vs CLAHE, không mặc định cải thiện.
+**Tiến độ:** Hoàn thành Task 1–4 và phần demo local của Task 5.
 
-## 6. Task 5 — Demo, báo cáo và bảo vệ
+## 6. Task 5 — Demo, báo cáo, bảo vệ
 
-- [ ] Cập nhật app Streamlit dùng checkpoint được chọn, mapping/preprocessing khớp; kiểm thử ảnh hợp lệ/lỗi, Top-1/Top-3, chạy local và chuẩn bị offline. Không mở rộng camera/dinh dưỡng/hosting.
-- [ ] Báo cáo khoa học tối thiểu 40 trang không tính phụ lục, theo 8 mục: Giới thiệu; Tổng quan lý thuyết; Bài toán & dataset; Phương pháp; Thí nghiệm & so sánh; Demo; Kết luận & hướng phát triển; Tài liệu tham khảo IEEE. Có hình minh họa, pseudo-code/mô tả thuật toán, giải thích thông số và phân tích lỗi.
-- [ ] Slide và vấn đáp: hiểu dataset, SHA256/pHash, resize/normalize, HSV/HOG/FFT, CNN/transfer learning, độ đo, kết quả và giới hạn.
+- [x] Tích hợp MobileNetV2 V2 Fine-tune 15 và SVM A5 V2 vào Streamlit, dùng chung mapping 30 lớp và pipeline đã đánh giá. Giữ MobileNetV2 V1 mặc định theo Macro-F1 Validation. Đã kiểm tra SHA-256, chạy 20 lượt suy luận từ cache trên 5 ảnh bằng 4 checkpoint và kiểm tra đổi model V2, kết quả dinh dưỡng, ảnh lỗi qua AppTest. [Hướng dẫn ứng dụng](../../food_vn_app/README.md)
+- [ ] Báo cáo khoa học tối thiểu 40 trang không tính phụ lục, theo 8 mục: Giới thiệu; Tổng quan lý thuyết; Bài toán và dữ liệu; Phương pháp; Thí nghiệm và so sánh; Demo; Kết luận/hướng phát triển; Tài liệu tham khảo IEEE. Có hình, bảng, pseudocode, giải thích công thức/thông số và phân tích lỗi.
+- [ ] Slide/vấn đáp: giải thích resize, màu, histogram/CLAHE, lọc, HSV/HOG/FFT, CNN/transfer learning, độ đo, kết quả và giới hạn.
 
-## 7. Nguyên tắc quản lý phạm vi
+## 7. Nguyên tắc phạm vi
 
-Không thêm mô hình hay thuật toán chỉ để tăng số lượng; không kiểm duyệt từng ảnh, không thêm hệ thống audit/provenance nhiều tầng; chỉ lưu thông tin nguồn và lý do loại đơn giản. Kế hoạch này thay thế các plan V1 và phương án Task 1A–1D chưa push; các notebook/báo cáo lịch sử V1 giữ làm đối chứng. Không xóa file local của thành viên. Căn cứ: YeuCau_DoAn_XuLyAnh.pdf (trang 1–3), phiếu điểm cuối kỳ, README và báo cáo Task 1–8 V1. Mở rộng dữ liệu là quyết định của nhóm, không phải yêu cầu bắt buộc của giảng viên.
+Không làm lại Task 1 hoặc quay lại 1A–1D, không kiểm duyệt từng ảnh, không thêm hệ thống quản lý nhiều tầng. Không xóa kết quả V1; giai đoạn 2–5 tận dụng code cũ. Căn cứ YeuCau_DoAn_XuLyAnh.pdf, phiếu điểm, các báo cáo V1 và kết quả Task 1 V2 Final do nhóm cung cấp.

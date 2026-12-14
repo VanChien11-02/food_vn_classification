@@ -16,9 +16,9 @@ Nhóm đã thống nhất thực hiện lọc SHA256 tự động ngay cuối Ta
 ### 1.1. Nguồn và căn cứ
 
 - Dataset: [Vietnamese Foods – Kaggle](https://www.kaggle.com/datasets/quandang/vietnamese-foods), `quandang/vietnamese-foods`.
-- Notebook gốc: `xu-ly-anh.ipynb` (Bước 2–9).
+- [Notebook gốc](../archive/task1_v1/xu-ly-anh.ipynb) (Bước 2–9).
 - Bước 10: `exact_duplicates.csv`, `exact_duplicate_groups.csv`, `exact_duplicate_members.csv`, `exact_duplicate_summary.csv`, `exact_duplicate_distribution.png`.
-- Notebook bổ sung: `task1_bo_sung_huggingface(2).ipynb` (OpenCV, mẫu 30 lớp, cache và pHash toàn bộ).
+- [Notebook bổ sung](../archive/task1_v1/task1_bo_sung_huggingface.ipynb) (OpenCV, mẫu 30 lớp, cache và pHash toàn bộ).
 - Báo cáo tiền nhiệm: `bao_cao_task1_v5_chot_sha256.md`. Bản v6 xác nhận output Kaggle do người học cung cấp và giữ nội dung khảo sát, input/output, vấn đáp.
 - Notebook cuối Task 1: `task1_chot_sha256.ipynb` (một cell độc lập tải cache và lọc SHA256).
 - Tài liệu môn học: Lecture 01 – Introduction; Lecture 02 – Digital Image Fundamentals; Lecture 03 – Intensity Transformations and Spatial Filtering; Lecture 04 – Filtering in the Frequency Domain; Giới thiệu OpenCV (thầy Phù Khắc Anh, HCMUTE).

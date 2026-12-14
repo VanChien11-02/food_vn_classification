@@ -1,5 +1,6 @@
 .venv/
 .cache/
 .model-cache/
+/data/dataset-v2/
 .streamlit/secrets.toml
 __pycache__/

@@ -69,11 +69,11 @@ class AppEntryTests(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertEqual(app.metric[0].value, "306 kcal")
 
-            app.selectbox(key="model").select("svm").run()
+            app.selectbox(key="model").select("svm_v2").run()
             self.assertFalse(app.exception)
             self.assertTrue(any(item.value == "Bún bò Huế" for item in app.subheader))
             self.assertEqual(app.metric[0].value, "478,8 kcal")
-            self.assertEqual([call.args[0] for call in infer.call_args_list], ["cnn", "svm"])
+            self.assertEqual([call.args[0] for call in infer.call_args_list], ["cnn", "svm_v2"])
 
             app.file_uploader[0].upload("loi.png", b"not an image", "image/png").run()
             self.assertFalse(app.exception)

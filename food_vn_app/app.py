@@ -1,4 +1,4 @@
-"""Streamlit entry point for the Task 8 local demo."""
+"""Streamlit entry point for Vietnamese food recognition."""
 
 import csv
 import logging
@@ -18,7 +18,12 @@ from food_vn_app import image_tools, inference
 from food_vn_app.ui_state import ImageSession
 
 
-MODEL_NAMES = {"cnn": "MobileNetV2", "svm": "SVM A5"}
+MODEL_NAMES = {
+    "cnn": "MobileNetV2 V1",
+    "cnn_v2": "MobileNetV2 V2 (Fine-tune 15)",
+    "svm": "SVM A5 V1",
+    "svm_v2": "SVM A5 V2",
+}
 DISH_NAMES = dict(zip(
     (
         "Banh beo", "Banh bot loc", "Banh can", "Banh canh", "Banh chung", "Banh cuon",
@@ -133,10 +138,12 @@ def show_processing(session):
 
 
 def show_comparison():
-    st.caption("Kết quả Task 7 trên cùng 5.006 ảnh Test.")
+    st.caption("Kết quả V1 (Task 7) và V2 (Task 4) trên cùng 5.006 ảnh Test.")
     st.table([
-        {"Mô hình": "MobileNetV2", "Accuracy": "72,81%", "Macro-F1": "73,20%"},
-        {"Mô hình": "SVM A5", "Accuracy": "32,26%", "Macro-F1": "31,05%"},
+        {"Mô hình": MODEL_NAMES["cnn"], "Accuracy": "72,81%", "Macro-F1": "73,20%", "Top 3": "89,29%"},
+        {"Mô hình": MODEL_NAMES["cnn_v2"], "Accuracy": "73,09%", "Macro-F1": "73,62%", "Top 3": "89,81%"},
+        {"Mô hình": MODEL_NAMES["svm"], "Accuracy": "32,26%", "Macro-F1": "31,05%", "Top 3": "53,12%"},
+        {"Mô hình": MODEL_NAMES["svm_v2"], "Accuracy": "32,32%", "Macro-F1": "31,28%", "Top 3": "53,52%"},
     ])
 
 
@@ -180,7 +187,7 @@ def main():
                         prediction, elapsed = session.predict(model, predict)
                     show_result(prediction, elapsed)
                 except inference.ModelError as error:
-                    LOGGER.warning("Task 8 inference failed", exc_info=True)
+                    LOGGER.warning("Inference failed for %s", model, exc_info=True)
                     st.error(str(error))
                     st.button("Thử lại", key="retry")
 

@@ -1,58 +1,86 @@
-# Task 1 V2 — Gộp dữ liệu tự động
+# Báo cáo Task 1 — Dataset V2 Final
 
-**Trạng thái (13/12/2026):** Đạt kiểm tra kỹ thuật trên Kaggle với Combined. Kết quả đối chiếu từ notebook đã chạy và ba tệp `dataset_summary.json`, `class_counts.csv`, `label_mapping.csv` do nhóm cung cấp. VinaFood21 chưa chạy.
+**Trạng thái: hoàn thành.** Kết quả lấy từ notebook `task1-dataset(1).ipynb` đã chạy, `dataset_summary(1).json`, `class_counts(1).csv`, `source_counts.csv`, `added_by_class_source.csv` và receipt `hf_upload_info.json` do nhóm cung cấp. Đã đối chiếu số liệu và checksum giữa các tệp. Chưa tải độc lập snapshot Private hay kiểm tra lại từng ảnh thật trong môi trường này.
 
-- Notebook: [task1-dataset.ipynb](../task1-dataset.ipynb).
-- V1: 25.032 ảnh (17.527 Train / 2.499 Val / 5.006 Test), 30 lớp. Giữ nguyên toàn bộ manifest và class ID.
-- Nguồn bổ sung: Combined 2026 (40.432 ảnh công bố; 12 shard), VinaFood21 tùy chọn nếu đã có bản được cấp quyền. Chỉ ánh xạ tên trùng sau chuẩn hóa hoặc alias khai báo rõ.
-- Lọc ảnh lỗi bằng Pillow và OpenCV, SHA256, pHash 64 bit (Hamming <=4). So với toàn bộ 25.136 ảnh gốc, kể cả 104 ảnh từng loại. Xử lý exact khác nhãn bằng loại nhóm mới; gần trùng mới bằng giữ bản đầu tiên theo thứ tự ổn định. Không duyệt thủ công.
-- Giữ nguyên Val/Test V1; ảnh bổ sung chỉ vào Train. pHash là heuristic, nguy cơ gần trùng V1 và nhãn sai vẫn tồn tại.
+## 1. Mục tiêu và phương pháp
 
-## Chạy
+Mở rộng Train V1 nhưng giữ 30 lớp, giữ nguyên Val/Test và so sánh công bằng. Dùng 30VNFoods (25.032 ảnh sau lọc 104 ảnh từ 25.136 ảnh gốc), Combined 2026 và StreetFood. Chuẩn hóa tên lớp, giải mã bằng Pillow/OpenCV, loại SHA256 trùng và ứng viên pHash Hamming <= 4 so với toàn bộ dữ liệu gốc/ảnh bổ sung. Với StreetFood, chỉ lấy ảnh nguyên khung có đúng một loại nhãn YOLO hợp lệ. Bỏ VinaFood21 do ít lớp trùng và chưa rõ quyền, bỏ ThanThoai9x vì không xác thực được gated dataset. Không duyệt từng ảnh.
 
-1. Kaggle CPU, Internet On, Add Input quandang/vietnamese-foods.
-2. Kiểm tra điều kiện sử dụng các nguồn. VinaFood21 mặc định tắt; không cần tải nếu chưa có quyền. Combined dùng revision cố định như PLAN.md.
-3. Import notebook, Run All. Output: /kaggle/working/task1_outputs/v2/. Cần đủ dung lượng cho cache Parquet, ảnh ứng viên và ảnh giữ lại; không upload tự động.
-4. Gửi dataset_summary.json, class_counts.csv, label_mapping.csv để kiểm tra mức bổ sung và nhãn bị bỏ. Nếu lỗi, gửi traceback. Giữ added_images và manifest để dùng Task 2.
+## 2. Kết quả thực tế
 
-## Kết quả
-
-Notebook chạy đủ 5 cell code, không có output lỗi; cell cuối báo `status: passed`. Đã xác thực SHA256 ảnh V1 và lập chỉ mục 25.136 ảnh gốc theo console notebook. Có hai loại cảnh báo JPEG byte dư, không gây lỗi giải mã. Tổng theo lớp/split khớp summary.
-
-| Tập | V1 | V2 | Tăng |
+| Tập | V1 | V2 Final | Tăng |
 |---|---:|---:|---:|
-| Train | 17.527 | 17.737 | 210 |
-| Val | 2.499 | 2.499 | 0 |
+| Train | 17.527 | 17.796 | 269 |
+| Validation | 2.499 | 2.499 | 0 |
 | Test | 5.006 | 5.006 | 0 |
-| Tổng | 25.032 | 25.242 | 210 |
+| Tổng | 25.032 | 25.301 | 269 |
 
-Train tăng 1,20%; toàn bộ dataset tăng 0,84%. Giữ 30 lớp.
+Train tăng 1.53%; tổng tăng 1.07%. Notebook báo passed và 30 lớp. 21 lớp có ảnh bổ sung; StreetFood bổ sung chủ yếu Banh gio (33), Pho (25), Banh mi (1).
 
-| Kết quả lọc Combined | Số ảnh |
-|---|---:|
-| Tổng | 40.432 |
-| Nhãn ngoài 30 lớp | 15.562 |
-| Trùng SHA256 với ảnh gốc | 24.658 |
-| Nghi gần trùng pHash với ảnh gốc | 2 |
-| Bổ sung vào Train | 210 |
+| Nguồn | Tổng | Ngoài nhãn | SHA256 trùng gốc | Nghi gần trùng gốc | YOLO lỗi | Nghi gần trùng mới | Giữ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Combined | 40.432 | 15.562 | 24.658 | 2 | 0 | 0 | 210 |
+| StreetFood | 3.526 | 423 | 0 | 3.033 | 10 | 1 | 59 |
+| Tổng | 43.958 | 15.985 | 24.658 | 3.035 | 10 | 1 | 269 |
 
-103 nhãn nguồn, 30 nhãn ánh xạ thành công, 24.870 ảnh thuộc lớp mục tiêu. Trong đó 99,15% trùng SHA256. Không có lý do loại ảnh lỗi trong summary. 21 lớp có bổ sung, 9 lớp không có ảnh mới. Lớp tăng nhiều nhất: Xoi xeo +59 (366 lên 425), Banh trang nuong +30, Banh gio +21, Chao long +21, Cao lau +20, Bun thit nuong +15, Bun mam +14, Banh can +11; 13 lớp còn lại +19.
+Không có lý do loại do lỗi giải mã được ghi trong summary. Số ứng viên gần trùng không chứng minh tất cả là bản sao; đây là lọc tự động thận trọng. Tăng dữ liệu không đảm bảo tăng Accuracy. Không thay đổi ngưỡng vì muốn tăng số ảnh; không bổ sung thêm nguồn ở Task 1.
 
-## Nhận xét và bàn giao
+### Bổ sung theo lớp
 
-- Đạt tiêu chí kỹ thuật theo output notebook; chưa tải/kiểm chứng độc lập toàn bộ manifest V2 và byte của ảnh mới. Không khẳng định đã loại hết near duplicate hoặc nhãn sai. Chưa có kết quả huấn luyện V2.
-- Combined có độ chồng lặp cao vì chứa 30VNFoods. Không nới ngưỡng pHash hoặc tăng số lớp để làm đẹp số lượng.
-- Giữ output hiện tại; nếu có quyền sử dụng VinaFood21, có thể chạy thêm một lần trước khi chốt nguồn cuối và huấn luyện, dùng output mới để bảo toàn kết quả hiện tại. Nếu thư mục dùng mã số thay cho tên món, đối chiếu bảng nhãn tác giả trước khi dùng; không tự suy đoán. Không cần duyệt từng ảnh.
-- Lưu `manifest_v2.csv`, `class_mapping.json` và `added_images/` cùng nhau cho Task 2; không công bố ảnh khi quyền phân phối chưa rõ. Không cần sửa notebook cho kết quả Combined hiện tại.
-- [Combined dataset card](https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026), [VinaFood21](https://uit-together.github.io/datasets/), [kế hoạch](plan/PLAN.md).
+| Lớp | Combined | StreetFood | Tổng |
+|---|---:|---:|---:|
+| Banh beo | 0 | 0 | 0 |
+| Banh bot loc | 0 | 0 | 0 |
+| Banh can | 11 | 0 | 11 |
+| Banh canh | 1 | 0 | 1 |
+| Banh chung | 0 | 0 | 0 |
+| Banh cuon | 0 | 0 | 0 |
+| Banh duc | 1 | 0 | 1 |
+| Banh gio | 21 | 33 | 54 |
+| Banh khot | 0 | 0 | 0 |
+| Banh mi | 1 | 1 | 2 |
+| Banh pia | 0 | 0 | 0 |
+| Banh tet | 1 | 0 | 1 |
+| Banh trang nuong | 30 | 0 | 30 |
+| Banh xeo | 1 | 0 | 1 |
+| Bun bo Hue | 2 | 0 | 2 |
+| Bun dau mam tom | 1 | 0 | 1 |
+| Bun mam | 14 | 0 | 14 |
+| Bun rieu | 1 | 0 | 1 |
+| Bun thit nuong | 15 | 0 | 15 |
+| Ca kho to | 0 | 0 | 0 |
+| Canh chua | 3 | 0 | 3 |
+| Cao lau | 20 | 0 | 20 |
+| Chao long | 21 | 0 | 21 |
+| Com tam | 0 | 0 | 0 |
+| Goi cuon | 1 | 0 | 1 |
+| Hu tieu | 2 | 0 | 2 |
+| Mi quang | 0 | 0 | 0 |
+| Nem chua | 1 | 0 | 1 |
+| Pho | 3 | 25 | 28 |
+| Xoi xeo | 59 | 0 | 59 |
+| Tổng | 210 | 59 | 269 |
 
+## 3. Lưu trữ và bàn giao
 
-## Lần bổ sung cuối — StreetFood + ThanThoai9x (đang triển khai)
+Receipt báo `uploaded_and_verified`. Script upload được thiết kế kiểm tra từng ảnh mới theo SHA256, kiểm tra manifest/mapping/split, tạo ZIP chỉ gồm 269 ảnh mới, upload lên repo Private, tải lại manifest và ZIP từ commit để so sánh hash. Ảnh V1 vẫn mount từ Kaggle. Đây là xác nhận theo receipt đã gửi, không khẳng định quyền truy cập độc lập từ bên ngoài.
 
-Theo quyết định nhóm, VinaFood21 tạm dừng vì bản Kaggle không có giấy phép rõ ràng. Notebook mới xây lại từ V1 + Combined vào `v2_final`, không ghi đè `v2` đã có 25.242 ảnh.
+| Mục | Giá trị |
+|---|---|
+| Repository | `vchiendev/food_vn_classification_v2` |
+| Repo type | dataset |
+| Revision | `ee12c45ef196d74687012461b11f1e53d4ceb823` |
+| SHA256 manifest | `aaf88adc1f86fb36b7dd9c666104d31b21c9486c8a4f10b0499ee1fd08e6794e` |
+| SHA256 ZIP | `579128879b5c7cf8dac3e12464acc8d97e72f21cfabfb021dfa2678dffea25a7` |
+| Số ảnh ZIP | 269 |
+| V1 revision | `221599cf222c9d2469d238e9fb0b39e017162604` |
+| Combined revision | `695cc11845502d8af099f3e9a236d379e1a6eb48` |
+| StreetFood revision | `72f40957172d98245bf180ba46e55cac190daba8` |
 
-- StreetFood: [dataset card](https://huggingface.co/datasets/HoagMin/Vietnamese_StreetFood_Dataset), ZIP `Vietnamese_StreetFood_14Class.zip`. Đọc `data.yaml`, kiểm tra 14 tên lớp/ID theo card; chỉ 10 lớp tương ứng (0,1,2,3,5,6,7,9,11,12; Phở bò -> Pho). Dùng ảnh nguyên khung có đúng một loại nhãn YOLO; loại ảnh thiếu nhãn, sai annotation, nhiều loại nhãn, ngoài phạm vi. Giấy phép công bố CC BY 4.0, cần ghi công.
-- ThanThoai9x: [dataset card](https://huggingface.co/datasets/ThanThoai9x/vietnamese-food-images/blob/main/README.md). 34.104 ảnh và 33 nhãn công bố; 16 nhãn trực tiếp có tổng 15.559 ảnh trước lọc theo card. Stream split train, chỉ đọc image, dish_label, is_food, quality_is_good, food_score, dish_score. Loại nhãn ngoài phạm vi, cờ chất lượng sai, điểm thiếu/không hữu hạn. Ngưỡng 0,85 cho cả hai điểm chỉ áp nếu toàn bộ điểm hữu hạn quan sát ở nhãn mục tiêu nằm trong [0,1]; nếu không thì chỉ dùng cờ chất lượng và điểm hữu hạn, ghi rõ policy. Đây là heuristic, không phải xác suất nhãn đúng. CC BY-NC 4.0 công bố cho nghiên cứu phi thương mại; ảnh gốc Google Maps thuộc người đăng, cần xác nhận quyền và điều khoản; tắt USE_THANTHOAI nếu chưa rõ. Không lưu tên tác giả review, địa chỉ, GPS, text hay URL.
-- Resolve SHA thực tế của hai nguồn lúc chạy, ghi summary để tái lập. Ưu tiên giữ Combined rồi StreetFood rồi ThanThoai trong greedy pHash; nếu nhóm exact có xung đột nhãn thì vẫn loại cả nhóm bổ sung. Không duyệt từng ảnh. Giữ nguyên V1/Val/Test, ngưỡng Hamming 4.
-- Output thêm `source_counts.csv`, `added_by_class_source.csv` và summary theo từng nguồn; bảo toàn output lần trước. Tải dữ liệu trên Kaggle, không upload ảnh/metadata lên GitHub/HF tự động.
-- Trạng thái: mới triển khai code dựa trên dataset card và cấu trúc được công bố. Chưa mở ZIP thực tế, chưa kiểm tra schema/điểm trên Parquet thật và chưa có số ảnh mới được xác nhận. Notebook có self-test nhỏ; cần Run All trên Kaggle để xác nhận.
+[Commit snapshot](https://huggingface.co/datasets/vchiendev/food_vn_classification_v2/commit/ee12c45ef196d74687012461b11f1e53d4ceb823). Task 2 đọc `manifest_v2.csv`, `class_mapping.json`, `dataset_summary.json`, `bundle_info.json`, `added_images.zip` tại revision cố định, dùng `root_key` và `relative_path`, HF_TOKEN có quyền đọc. Không tải lại Combined/StreetFood, không upload lại ảnh V1.
+
+## 4. Hạn chế và kết luận
+
+- V1 vẫn có ứng viên gần trùng chưa xác minh; pHash có thể bỏ sót hoặc loại nhầm; nhãn không duyệt từng ảnh; StreetFood dựa vào nhãn annotation một loại, không bảo đảm mọi đối tượng được gán nhãn.
+- Quyền sử dụng theo nguồn: [30VNFoods](https://www.kaggle.com/datasets/quandang/vietnamese-foods), [Combined](https://huggingface.co/datasets/jeandeanny/vn-food-combined-2026) (công bố CC BY-NC-SA 4.0), [StreetFood](https://huggingface.co/datasets/HoagMin/Vietnamese_StreetFood_Dataset) (công bố CC BY 4.0). Giữ ghi công và điều kiện nguồn; chế độ Private không thay thế quyền sử dụng.
+- Chốt 25.301 ảnh, 30 lớp. Đạt điều kiện kỹ thuật, không mở rộng thêm; chuyển sang Task 2. Chưa có kết quả huấn luyện V2.
