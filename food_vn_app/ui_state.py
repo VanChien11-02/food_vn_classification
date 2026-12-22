@@ -8,6 +8,7 @@ class ImageSession:
         self._digest = None
         self.image = None
         self.predictions = {}
+        self.experiments = {}
         self.views = None
 
     def set_image(self, content, decode):
@@ -17,6 +18,7 @@ class ImageSession:
         self._digest = None
         self.image = None
         self.predictions.clear()
+        self.experiments.clear()
         self.views = None
         if content is not None:
             self.image = decode(content)
@@ -28,3 +30,7 @@ class ImageSession:
         if model not in self.predictions:
             self.predictions[model] = run(model, self.image)
         return self.predictions[model]
+
+    @property
+    def image_id(self):
+        return self._digest.hex() if self._digest else None

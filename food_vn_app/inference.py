@@ -1,6 +1,6 @@
 """Inference from the locked V1 and V2 checkpoints used for evaluation."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 import json
 from pathlib import Path
@@ -87,6 +87,8 @@ class Prediction:
     class_name: str
     top3: tuple[tuple[str, float], ...]
     score_type: str
+    # Keep the same class comparable even when it drops out of the Top 3.
+    scores: dict[str, float] = field(default_factory=dict)
 
 
 def _sha256(path: Path) -> str:
@@ -226,4 +228,5 @@ def predict(model: str, bundle: ModelBundle, rgb: np.ndarray) -> Prediction:
         class_name=bundle.class_names[predicted_id],
         top3=tuple((bundle.class_names[index], float(scores[index])) for index in ranking),
         score_type=score_type,
+        scores=dict(zip(bundle.class_names, scores.tolist(), strict=True)),
     )

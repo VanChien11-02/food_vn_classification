@@ -70,6 +70,7 @@ class InferenceTests(unittest.TestCase):
                 self.assertEqual(result.top3[0], (classes[4], 1))
                 self.assertEqual(result.class_name, classes[4])
                 self.assertEqual(result.score_type, "Softmax")
+                self.assertEqual(result.scores, dict(zip(classes, model.scores[0], strict=True)))
                 self.assertEqual(model.batch.shape, (1, 224, 224, 3))
                 self.assertEqual(model.batch.dtype, np.uint8)
                 self.assertEqual(int(model.batch[0, 0, 0, 0]), 231)

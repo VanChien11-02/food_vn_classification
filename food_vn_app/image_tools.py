@@ -38,6 +38,33 @@ def read_rgb_image(data: bytes) -> np.ndarray:
     return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
 
 
+def task4b_image(rgb224: np.ndarray, method: str) -> np.ndarray:
+    """Apply one Task 4B transform to the resized RGB baseline, before normalization."""
+    if rgb224.shape != (224, 224, 3) or rgb224.dtype != np.uint8:
+        raise ValueError("Task 4B cần ảnh RGB uint8 224 × 224.")
+    if method == "clahe":
+        return enhance_value(rgb224, "clahe")
+    if method == "canny":
+        return cv2.cvtColor(canny(to_gray(rgb224)), cv2.COLOR_GRAY2RGB)
+    if method == "gamma":
+        return enhance_value(rgb224, "gamma", gamma=0.8)
+    if method == "unsharp":
+        hsv = rgb_to_hsv(rgb224)
+        value = hsv[:, :, 2].astype(np.float64)
+        padded = np.pad(value, 16, mode="reflect")
+        # Unshifted FFT grid, Gaussian cutoff D0 = 40 bins, gain k = 1.
+        freq = np.fft.fftfreq(256) * 256
+        distance_sq = freq[:, None] ** 2 + freq[None, :] ** 2
+        low_pass = np.exp(-distance_sq / (2 * 40.0 ** 2))
+        blurred = np.fft.ifft2(low_pass * np.fft.fft2(padded)).real[16:-16, 16:-16]
+        sharp = value + (value - blurred)
+        hsv[:, :, 2] = np.rint(np.clip(sharp, 0, 255)).astype(np.uint8)
+        return cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
+    if method == "median":
+        return cv2.medianBlur(rgb224, 3)
+    raise ValueError("Phương pháp tiền xử lý không hợp lệ.")
+
+
 def processing_views(rgb: np.ndarray) -> dict[str, np.ndarray]:
     resized = resize_rgb(rgb, HSV_SIZE)
     gray = to_gray(resized)

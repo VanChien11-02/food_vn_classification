@@ -18,6 +18,24 @@ def encode(image, file_format, **options):
 
 
 class ImageToolsTests(unittest.TestCase):
+    def test_task4b_filters_start_from_unchanged_rgb(self):
+        rgb = np.random.default_rng(42).integers(0, 256, (224, 224, 3), dtype=np.uint8)
+        original = rgb.copy()
+        for method in ("gamma", "clahe", "canny", "unsharp", "median"):
+            with self.subTest(method=method):
+                result = image_tools.task4b_image(rgb, method)
+                self.assertEqual(result.shape, original.shape)
+                self.assertEqual(result.dtype, np.uint8)
+                self.assertFalse(np.array_equal(result, original))
+                np.testing.assert_array_equal(rgb, original)
+        gray = np.full_like(rgb, 64)
+        expected = round(255 * (64 / 255) ** 0.8)
+        np.testing.assert_array_equal(image_tools.task4b_image(gray, "gamma"), np.full_like(gray, expected))
+        np.testing.assert_array_equal(image_tools.task4b_image(gray, "unsharp"), gray)
+        np.testing.assert_array_equal(image_tools.task4b_image(rgb, "median"), cv2.medianBlur(rgb, 3))
+        with self.assertRaises(ValueError):
+            image_tools.task4b_image(rgb, "unknown")
+
     def test_decoder_matches_task2_for_grayscale_alpha_and_oriented_jpeg(self):
         portrait = Image.new("RGB", (3, 7), (200, 20, 100))
         exif = portrait.getexif()
